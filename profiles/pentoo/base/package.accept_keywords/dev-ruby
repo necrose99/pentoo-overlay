@@ -1,33 +1,3 @@
-dev-ruby/coffee-rails:5.0
-=dev-ruby/colorize-1.1*
-
-#rails 6.1
-#should match with stable: dev-ruby/activesupport
-dev-ruby/actioncable:6.1
-dev-ruby/actionmailbox:6.1
-dev-ruby/actionmailer:6.1
-dev-ruby/actionpack:6.1
-dev-ruby/actiontext:6.1
-dev-ruby/actionview:6.1
-dev-ruby/activejob:6.1
-dev-ruby/activemodel:6.1
-dev-ruby/activerecord:6.1
-dev-ruby/activestorage:6.1
-dev-ruby/activesupport:6.1
-dev-ruby/rails:6.1
-dev-ruby/railties:6.1
-
-=dev-ruby/marcel-1.0*
-dev-ruby/websocket-driver:0.7
-=dev-ruby/arel-9.0*
-=dev-ruby/websocket-extensions-0.1*
-=dev-ruby/sassc-2.4*
-dev-ruby/autoprefixer-rails:10
-~dev-ruby/nio4r-2.5.3
-=dev-ruby/globalid-1.2*
-~dev-ruby/sassc-rails-2.1.2
-=dev-ruby/mimemagic-0.3*
-
 #required by haiti-hash
 =dev-ruby/paint-2*
 
@@ -61,7 +31,6 @@ dev-ruby/windows_error
 ~dev-ruby/pg-0.20.0
 ~dev-ruby/regexp_parser-0.4.3
 dev-ruby/metasploit_payloads-mettle
-dev-ruby/metasploit-model
 dev-ruby/rex-core
 dev-ruby/rex-socket
 dev-ruby/rex-ole
@@ -74,7 +43,7 @@ dev-ruby/rex-random_identifier
 dev-ruby/rex-text
 dev-ruby/bit-struct
 =dev-ruby/sshkey-2.0*
-=dev-ruby/msgpack-1*
+#=dev-ruby/msgpack-1*
 dev-ruby/rkelly-remix
 ~dev-ruby/filesize-0.2.0
 =dev-ruby/metasm-1.0*
@@ -91,10 +60,7 @@ dev-ruby/rb-readline-r7
 ~dev-ruby/linecache-0.43
 ~dev-ruby/rubinius-coverage-2.0.3
 ~dev-ruby/rubinius-developer_tools-2.0.0
-dev-ruby/metasploit_data_models
 dev-ruby/pg_array_parser
-dev-ruby/metasploit-concern
-dev-ruby/metasploit-credential
 dev-ruby/metasploit-payloads
 dev-ruby/meterpreter_bins
 =dev-ruby/openssl-ccm-1.2*
@@ -159,7 +125,6 @@ dev-ruby/faker:2
 =dev-ruby/addressable-2.7*
 dev-ruby/public_suffix:4
 ~dev-ruby/terminal-table-1.6.0
-=dev-ruby/ethon-0.12*
 ~dev-ruby/yard-0.8.3
 =dev-ruby/yajl-ruby-1.4*
 =dev-ruby/ruby-progressbar-1.10*
@@ -168,7 +133,9 @@ dev-ruby/cms_scanner
 dev-ruby/get_process_mem
 dev-ruby/sys-proctable
 dev-ruby/opt_parse_validator
-=dev-ruby/ethon-0.15*
+=dev-ruby/fiddle-1.1*
+dev-ruby/websocket-driver:0.7
+=dev-ruby/websocket-extensions-0.1*
 
 #beef
 dev-ruby/rex
@@ -232,7 +199,10 @@ dev-ruby/mail:2.7
 
 ~dev-ruby/pkg-config-1.1.7
 ~dev-ruby/mini_portile2-2.1.0
-dev-ruby/typhoeus:1
+
+~dev-ruby/typhoeus-1.6.0
+~dev-ruby/ethon-0.18.0
+
 =dev-ruby/concurrent-ruby-1.0*
 ~dev-ruby/puma-2.14.0
 ~dev-ruby/http_parser_rb-0.6.0
@@ -243,34 +213,11 @@ dev-ruby/typhoeus:1
 ~dev-ruby/data_objects-0.10.17
 =dev-ruby/do_sqlite3-0.10*
 
-#rda
-www-apps/rda
-dev-ruby/sablon
-dev-ruby/activerecord-session_store
-dev-ruby/ckeditor
-dev-ruby/ckeditor_rails
-dev-ruby/orm_adapter
-dev-ruby/bootstrap
-
-#not stable yet
-=dev-ruby/will_paginate-3*
-=dev-ruby/mini_magick-4*
-=dev-ruby/jbuilder-2*
-=dev-ruby/dry-core-1*
-=dev-ruby/dry-inflector-1*
-=dev-ruby/dry-logic-1.5*
-=dev-ruby/dry-types-1.7*
-=dev-ruby/bigdecimal-3.1*
-
-dev-ruby/sprockets-rails:3
-dev-ruby/jquery-rails:4
-=dev-ruby/jquery-ui-rails-6.0*
-dev-ruby/sass-rails:6.0
-dev-ruby/sprockets:4
-=dev-ruby/cgi-0.4*
+#mini_exiftool
+=dev-ruby/pstore-0.2*
 
 #required by whatweb
 =dev-ruby/ipaddr-1.2*
 
-#use 2.4.x with no auto_sudo malicious feature
-~dev-ruby/bundler-2.4.6
+=dev-ruby/bson-5*
+

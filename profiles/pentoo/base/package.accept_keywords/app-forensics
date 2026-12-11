@@ -11,12 +11,10 @@ app-forensics/libvshadow
 app-forensics/pdf-parser
 ~app-forensics/reglookup-1.0.1
 app-forensics/samhain
-~app-forensics/scap-security-guide-0.1.46
 app-forensics/stegoveritas
 app-forensics/thehive
 app-forensics/volatility3
 
-app-forensics/bulk_extractor
 dev-libs/hashdb
 
 app-forensics/pcileech
@@ -27,5 +25,6 @@ app-forensics/openscap
 ~app-forensics/pasco-20040505_p1
 ~app-forensics/galleta-20040505_p1
 
-app-forensics/yara
-dev-python/yara-python
+# keep in sync
+=app-forensics/yara-4.5*
+=dev-python/yara-python-4.5*

@@ -1,19 +1,29 @@
-#17.0 based
-#amd64	pentoo/hardened/linux/amd64				stable
-#amd64	pentoo/hardened/linux/amd64/binary			stable
-#amd64	pentoo/hardened/linux/amd64/bleeding_edge		dev
 #17.1 based
-amd64	pentoo/hardened/linux/amd64_r1				stable
-amd64	pentoo/hardened/linux/amd64_r1/binary			stable
+amd64	pentoo/hardened/linux/amd64_r1				dev
+amd64	pentoo/hardened/linux/amd64_r1/binary			dev
 amd64	pentoo/hardened/linux/amd64_r1/bleeding_edge		dev
+#23.0 based
+amd64	pentoo/hardened/linux/amd64/23.0/split-usr		stable
+amd64	pentoo/hardened/linux/amd64/23.0/split-usr/binary	stable
+amd64	pentoo/hardened/linux/amd64/23.0/split-usr/bleeding_edge	dev
+amd64	pentoo/hardened/linux/amd64/23.0/split-usr/bootstrap	exp
+#23.0 merged-usr
+amd64	pentoo/hardened/linux/amd64/23.0/			dev
+amd64	pentoo/hardened/linux/amd64/23.0/binary			dev
+amd64	pentoo/hardened/linux/amd64/23.0/bleeding_edge		exp
+amd64	pentoo/hardened/linux/amd64/23.0/bootstrap		exp
 
-x86	pentoo/hardened/linux/x86				stable
-x86	pentoo/hardened/linux/x86/binary			stable
-x86	pentoo/hardened/linux/x86/bleeding_edge			dev
+#23.0 based
+x86	pentoo/hardened/linux/x86/23.0/i686/split-usr		exp
+x86	pentoo/hardened/linux/x86/23.0/i686/split-usr/bleeding_edge	exp
+x86	pentoo/hardened/linux/x86/23.0/i486/split-usr		exp
+#23.0 merged-usr
+x86	pentoo/hardened/linux/x86/23.0/i486			exp
 
-arm	pentoo/default/linux/arm/armv7a				stable
-arm	pentoo/default/linux/arm/armv7a/bleeding_edge		dev
-#arm	pentoo/hardened/linux/arm/armv7a			stable
-#arm	pentoo/hardened/linux/arm/armv7a/bleeding_edge		dev
-arm	pentoo/default/linux/arm/armv6j				stable
-arm	pentoo/default/linux/arm/armv6j/bleeding_edge		dev
+#overlay add-on on a plain Gentoo profile
+amd64	pentoo/overlay/linux/amd64/23.0/split-usr		exp
+
+#systems
+amd64	systems/Nu						exp
+amd64	systems/default						exp
+amd64	systems/hot_default					exp

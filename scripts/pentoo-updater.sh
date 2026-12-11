@@ -16,9 +16,16 @@ elif [ -z "${USERID}" ]; then
 fi
 
 #this is bash specific
-exec   > >(tee -i /tmp/pentoo-updater.log)
-exec  2> >(tee -i /tmp/pentoo-updater.log >&2)
+#a run that re-executed itself after the sync already writes to the log
+if [ -z "${PENTOO_UPDATER_REEXEC:-}" ]; then
+  : > /tmp/pentoo-updater.log
+  exec   > >(tee -ia /tmp/pentoo-updater.log)
+  exec  2> >(tee -ia /tmp/pentoo-updater.log >&2)
+fi
 #end bash specific
+
+UPDATER_PATH="$(realpath "${BASH_SOURCE[0]}")"
+UPDATER_SUM="$(sha256sum < "${UPDATER_PATH}")"
 
 export WE_FAILED=0
 . /etc/profile
@@ -58,12 +65,12 @@ setup_env() {
     if [ "${clst_subarch}" = "amd64" ]; then
       ARCH="amd64"
       ARCHY="x86_64"
-      PROFILE_ARCH="amd64_r1"
+      PROFILE_ARCH="amd64/23.0/split-usr"
       KERN_ARCH="x86"
     elif [ "${clst_subarch}" = "pentium-m" ]; then
       ARCH="x86"
       ARCHY="x86"
-      PROFILE_ARCH="x86"
+      PROFILE_ARCH="x86/23.0/i686/split-usr"
       KERN_ARCH="x86"
     fi
   else
@@ -71,12 +78,12 @@ setup_env() {
     if [ "${arch}" = "i686" ]; then
       ARCH="x86"
       ARCHY="x86"
-      PROFILE_ARCH="x86"
+      PROFILE_ARCH="x86/23.0/i686/split-usr"
       KERN_ARCH="x86"
     elif [ "${arch}" = "x86_64" ]; then
       ARCH="amd64"
       ARCHY="x86_64"
-      PROFILE_ARCH="amd64_r1"
+      PROFILE_ARCH="amd64/23.0/split-usr"
       KERN_ARCH="x86"
     fi
   fi
@@ -94,10 +101,10 @@ set_java() {
     return 1
   fi
   java_system=$(eselect java-vm show system | tail -n 1 | tr -d " ")
-  if [ "${java_system/17/}" != "${java_system}" ]; then
+  if [ "${java_system/25/}" != "${java_system}" ]; then
     return 0
   fi
-  wanted_java=$(eselect java-vm list | grep --color=never 17 | tr -d "[]" | awk '{print $2,$1}' | sort | head -n 1 | awk '{print $2}')
+  wanted_java=$(eselect java-vm list | grep --color=never 25 | tr -d "[]" | awk '{print $2,$1}' | sort | head -n 1 | awk '{print $2}')
   if [ -n "${wanted_java}" ]; then
     if eselect java-vm set system "${wanted_java}"; then
       printf "Successfully set system java vm\n"
@@ -107,12 +114,28 @@ set_java() {
       return 1
     fi
   else
-    printf "Failed to detect available jdk-17\n"
+    printf "Failed to detect available jdk-25\n"
     return 0
   fi
 }
 
 set_ruby() {
+  if portageq has_version / dev-lang/ruby:3.5; then
+    eselect ruby set ruby35
+    return 0
+  fi
+  if portageq has_version / dev-lang/ruby:3.4; then
+    eselect ruby set ruby34
+    return 0
+  fi
+  if portageq has_version / dev-lang/ruby:3.3; then
+    eselect ruby set ruby33
+    return 0
+  fi
+  if portageq has_version / dev-lang/ruby:3.2; then
+    eselect ruby set ruby32
+    return 0
+  fi
   if portageq has_version / dev-lang/ruby:3.1; then
     eselect ruby set ruby31
     return 0
@@ -132,112 +155,103 @@ set_ruby() {
   return 1
 }
 
+profile_ok() {
+  [ -e /etc/portage/make.profile ] && [ -n "$(env -u ARCH portageq envvar ARCH 2> /dev/null)" ]
+}
+
+try_profile() {
+  eselect profile set "${1}" > /dev/null 2>&1 && profile_ok
+}
+
+#with "presync" a profile that can't be repaired yet only sets PROFILE_BROKEN:
+#the sync may bring the profile, or a pentoo-updater that can fix it
 check_profile () {
-  if [ -L "/etc/portage/make.profile" ]; then
-    if [ ! -e "/etc/portage/make.profile" ] || [ -n "${1}" ]; then
-      failure="0"
-      #profile is broken, read the symlink then try to reset it back to what it should be
-      printf "Your profile needs to be reset, attempting repair...\n"
-      desired="pentoo:$(readlink /etc/portage/make.profile | cut -d'/' -f 8-)"
-      if ! eselect profile set "${desired}"; then
-        #profile failed to set, try hard to set the right one
-        #check if we are hard
-        if gcc -v 2>&1 | grep -q Hardened; then
-          hardening="hardened"
-        else
-          hardening="default"
-        fi
-        #last check binary
-        if echo "${desired}" | grep -q binary; then
-          binary="/binary"
-        else
-          binary=""
-        fi
-        if [ "${failure}" = "0" ]; then
-          if ! eselect profile set "pentoo:pentoo/${hardening}/linux/${PROFILE_ARCH}${binary}"; then
-            failure="1"
-          fi
-        fi
-      fi
-      if [ "${failure}" = "1" ]; then
-        printf "Your profile is invalid, and we failed to automatically fix it.\n"
-        printf "Please select a profile that works with \"eselect profile list\" and \"eselect profile set ##\"\n"
-        exit 1
-      else
-        printf "Profile set successfully.\n"
-      fi
-    fi
-  fi
-
-  # profile migration routine for amd64 17.0->17.1
-  if [ "${ARCH}" = "amd64" ]; then
-    if [ -L "/lib" ] || [ -e "/lib32" ] || [ -e "/usr/lib32" ]; then
-      migrate_profile || export WE_FAILED=1
-    fi
-  fi
-}
-
-migrate_profile() {
-  if [ -L "/lib" ] && [ "${ARCH}" = "amd64" ]; then
-    #gentoo has deprecated the 17.0 symlink lib profile for amd64, so let's migrate too
-    if ! portageq has_version / unsymlink-lib; then
-      emerge -1 app-portage/unsymlink-lib
-    fi
-    if ! portageq has_version / unsymlink-lib; then
-      emerge -1 app-portage/unsymlink-lib
-    fi
-    if ! portageq has_version / unsymlink-lib; then
-      emerge -1 app-portage/unsymlink-lib
-    fi
-    if ! portageq has_version / unsymlink-lib; then
-      export WE_FAILED=1
-      return 1
-    fi
-    unsymlink-lib --analyze || exit 1
-    unsymlink-lib --migrate || exit 1
-    unsymlink-lib --finish || exit 1
-    if readlink /etc/portage/make.profile | grep -qE 'pentoo/hardened/linux/amd64$|pentoo/hardened/linux/amd64/'; then
-      check_profile force
-    fi
-  fi
-  if [ -L "/lib32" ] || [ -L "/usr/lib32" ]; then
-    rebuild_lib32
-    rebuild_lib32 || export WE_FAILED=1
-  fi
-  if [ -L "/lib32" ] && ! qfile /lib32 > /dev/null 2>&1; then
-    rm -rf "/lib32"
-  fi
-  if [ -L "/usr/lib32" ] && ! qfile /usr/lib32 > /dev/null 2>&1; then
-    rm -rf "/usr/lib32"
-  fi
-  return 0
-}
-
-rebuild_lib32() {
-  REBUILD_DIRS=""
-  if [ -L "/lib32" ]; then
-    REBUILD_DIRS="/lib32"
-  fi
-  if [ -L "/usr/lib32" ]; then
-    REBUILD_DIRS="${REBUILD_DIRS} /usr/lib32"
-  fi
-  if ls /usr/lib/llvm/*/lib32 > /dev/null 2>&1; then
-    REBUILD_DIRS="${REBUILD_DIRS} /usr/lib/llvm/*/lib32"
-  fi
-  if [ -n "${REBUILD_DIRS}" ]; then
-    if [ -n "${clst_target}" ]; then
-      # we want splitting, disabling check
-      # shellcheck disable=2086
-      emerge -1v --deep --usepkg=n --buildpkg=y ${REBUILD_DIRS}
-    else
-      # we want splitting, disabling check
-      # shellcheck disable=2086
-      emerge -1v --deep ${REBUILD_DIRS}
-    fi
-    return $?
-  else
+  local original desired hardening binary
+  case "$(readlink /lib)" in
+    lib64|/lib64)
+      printf "This system still has the 17.0 /lib -> lib64 layout, which is no longer supported.\n"
+      printf "Migrate it with app-portage/unsymlink-lib first, see\n"
+      printf "https://www.gentoo.org/support/news-items/2019-06-05-amd64-17-1-profiles-are-now-stable.html\n"
+      exit 1
+      ;;
+  esac
+  migrate_profile_23 || export WE_FAILED=1
+  if [ -d "/etc/portage/make.profile" ] && [ ! -L "/etc/portage/make.profile" ]; then
     return 0
   fi
+  PROFILE_BROKEN=0
+  profile_ok && return 0
+  printf "Your profile needs to be reset, attempting repair...\n"
+  original="$(readlink /etc/portage/make.profile)"
+  desired="pentoo:${original##*/profiles/}"
+  if gcc -v 2>&1 | grep -q Hardened; then
+    hardening="hardened"
+  else
+    hardening="default"
+  fi
+  if [ "${desired}" != "${desired/binary/}" ]; then
+    binary="/binary"
+  else
+    binary=""
+  fi
+  if try_profile "${desired}" || try_profile "pentoo:pentoo/${hardening}/linux/${PROFILE_ARCH}${binary}"; then
+    printf "Profile set successfully.\n"
+    return 0
+  fi
+  if [ -n "${original}" ]; then
+    ln -sfn "${original}" /etc/portage/make.profile
+  else
+    rm -f /etc/portage/make.profile
+  fi
+  if [ "${1:-}" = "presync" ]; then
+    PROFILE_BROKEN=1
+    printf "Your profile can't be repaired yet, syncing the repositories first.\n"
+    return 1
+  fi
+  printf "Your profile is invalid, and we failed to automatically fix it.\n"
+  printf "Please select a profile that works with \"eselect profile list\" and \"eselect profile set ##\"\n"
+  exit 1
+}
+
+migrate_profile_23() {
+  local profile new
+  profile="$(readlink /etc/portage/make.profile)"
+  profile="${profile%/}"
+  case "${profile}" in
+    */pentoo/hardened/linux/amd64_r1|*/pentoo/hardened/linux/amd64_r1/*)
+      new="pentoo/hardened/linux/amd64/23.0/split-usr${profile##*/amd64_r1}" ;;
+    */pentoo/hardened/linux/x86|*/pentoo/hardened/linux/x86/binary)
+      new="pentoo/hardened/linux/x86/23.0/i686/split-usr" ;;
+    */pentoo/hardened/linux/x86/bleeding_edge)
+      new="pentoo/hardened/linux/x86/23.0/i686/split-usr/bleeding_edge" ;;
+    *) return 0 ;;
+  esac
+  #an unsynced repo may not have it yet, the check after the sync switches then
+  [ -d "$(portageq get_repo_path / pentoo)/profiles/${new}" ] || return 0
+  printf "Your profile is deprecated, switching to %s\n" "pentoo:${new}"
+  if ! eselect profile set "pentoo:${new}"; then
+    printf "Failed to set the profile, run \"eselect profile set pentoo:%s\"\n" "${new}"
+    return 1
+  fi
+  case "${new}" in
+    */binary) ;;
+    *)
+      PROFILE_REBUILD=1
+      printf "This profile has no binary packages, see the end of this run for the rebuild you need to do.\n"
+      ;;
+  esac
+}
+
+print_rebuild_notice() {
+  printf "\nYour profile was switched to a 23.0 profile without binary packages. Rebuild the\n"
+  printf "toolchain, then everything else, as Gentoo's 23.0 news item describes:\n"
+  printf "  emerge --oneshot sys-devel/binutils\n"
+  printf "  emerge --oneshot --nodeps sys-devel/gcc\n"
+  printf "  emerge --oneshot sys-libs/glibc\n"
+  printf "  env-update && . /etc/profile\n"
+  printf "  emerge --oneshot dev-build/libtool\n"
+  printf "  emerge --emptytree @world\n"
+  printf "See https://www.gentoo.org/support/news-items/2024-03-22-new-23-profiles.html\n\n"
 }
 
 update_kernel() {
@@ -332,7 +346,7 @@ update_kernel() {
   fi
 
   #then we set genkernel options as needed
-  genkernelopts="--kernel-config=/usr/share/pentoo-sources/config-${ARCH}-${bestkern_pv} --compress-initramfs-type=zstd --bootloader=grub2 --save-config --kernel-filename=kernel-genkernel-%%ARCH%%-%%KV%% --initramfs-filename=initramfs-genkernel-%%ARCH%%-%%KV%% --systemmap-filename=System.map-genkernel-%%ARCH%%-%%KV%% --kernel-localversion=UNSET --module-rebuild --save-config --no-microcode --no-microcode-initramfs --check-free-disk-space-bootdir=50"
+  genkernelopts="--kernel-config=/usr/share/pentoo-sources/config-${ARCH}-${bestkern_pv} --compress-initramfs-type=zstd --bootloader=grub2 --save-config --kernel-filename=kernel-genkernel-%%ARCH%%-%%KV%% --initramfs-filename=initramfs-genkernel-%%ARCH%%-%%KV%% --systemmap-filename=System.map-genkernel-%%ARCH%%-%%KV%% --kernel-localversion=UNSET --module-rebuild --save-config --no-microcode --no-microcode-initramfs --check-free-disk-space-bootdir=75"
   if grep -q btrfs /etc/fstab || grep -q btrfs /proc/cmdline; then
     genkernelopts="${genkernelopts} --btrfs"
   fi
@@ -405,10 +419,15 @@ do_sync() {
   fi
   portage_date="$(date --date="${portage_timestamp}" '+%Y%m%d%H%M' -u)"
   minutesDiff=$(( $(date '+%Y%m%d%H%M' -u) - portage_date ))
+  sync_repos=""
   if [ $minutesDiff -lt 60 ]
   then
-    echo "The last sync was $minutesDiff minutes ago (<1 hour), skipping"
-    return
+    if [ "${PROFILE_BROKEN:-0}" != "1" ]; then
+      echo "The last sync was $minutesDiff minutes ago (<1 hour), skipping"
+      return
+    fi
+    echo "The last sync was $minutesDiff minutes ago (<1 hour), syncing only pentoo to fix the profile"
+    sync_repos="-r pentoo"
   fi
 
   if [ -f '/etc/gitconfig' ]; then
@@ -420,8 +439,12 @@ do_sync() {
   fi
   # People seem to break these permissions a lot, so just set them.  it takes <3 seconds on my box
   chown -R portage:portage "$(portageq get_repo_path / gentoo)"
-  chown -R portage:portage "$(portageq get_repo_path / pentoo)"
-  if ! emerge --sync; then
+  pentoo_repo="$(portageq get_repo_path / pentoo)"
+  if ! grep -q 'git@github.com:pentoo/pentoo-overlay.git' "${pentoo_repo}/.git/config"; then
+    chown -R portage:portage "$(portageq get_repo_path / pentoo)"
+  fi
+  # shellcheck disable=SC2086
+  if ! emaint sync ${sync_repos}; then
     if [ -e /etc/portage/repos.conf/pentoo.conf ] && grep -q pentoo.asc /etc/portage/repos.conf/pentoo.conf; then
       printf "Pentoo repo key incorrectly defined, fixing..."
       sed -i 's#pentoo.asc#pentoo-keyring.asc#' /etc/portage/repos.conf/pentoo.conf
@@ -434,14 +457,33 @@ do_sync() {
         exit 0
       fi
     else
-      printf "emerge --sync failed, aborting update for safety\n"
+      printf "emaint sync failed, aborting update for safety\n"
       exit 1
     fi
   fi
   if [ -x "$(command -v getuto 2>&1)" ]; then
-    printf 'Updating gentoo gpg keys in /etc/portage/gnupg...\n'
-    getuto
+    printf 'Updating gentoo and pentoo binhost gpg keys in /etc/portage/gnupg...\n'
+    bash "${pentoo_repo}/pentoo/pentoo-core/files/pentoo-trust-helper" || printf 'Failed to trust the pentoo binhost key\n'
   fi
+  "${pentoo_repo}/scripts/pentoo-binrepos-conf" || printf 'Failed to write /etc/portage/binrepos.conf/pentoo-binhost.conf\n'
+}
+
+reexec_if_updated() {
+  [ -z "${PENTOO_UPDATER_REEXEC:-}" ] || return 0
+  [ -f "${UPDATER_PATH}" ] || return 0
+  [ "$(sha256sum < "${UPDATER_PATH}")" != "${UPDATER_SUM}" ] || return 0
+  printf "The sync updated pentoo-updater, running the new version.\n"
+  exec env PENTOO_UPDATER_REEXEC=1 NO_SYNC=true "${BASH:-bash}" "${UPDATER_PATH}"
+}
+
+profile_and_sync() {
+  check_profile presync
+  pre_sync_fixes
+  if [ -z "${clst_target}" ] && [ "${NO_SYNC}" != "true" ]; then
+    do_sync
+    reexec_if_updated
+  fi
+  check_profile
 }
 
 main_checks() {
@@ -454,14 +496,11 @@ main_checks() {
   #  fi
   #fi
   #check profile, manage repo, ensure valid python selected
-  check_profile
-  pre_sync_fixes
+  profile_and_sync
   if [ -n "${clst_target}" ]; then #we are in catalyst
     mkdir -p /var/log/portage/emerge-info/
     emerge --info > "/var/log/portage/emerge-info/emerge-info-$(date "+%Y%m%d").txt"
   else #we are on a user system
-    [ "${NO_SYNC}" = "true" ] || do_sync
-    check_profile
     if [ -d /var/db/repos/pentoo ] && [ -d /var/lib/layman/pentoo ]; then
       printf "Pentoo now manages it's overlay through portage instead of layman.\n"
       if [ -x /usr/bin/layman ]; then
@@ -483,14 +522,9 @@ main_checks() {
 
   #deep checks for python, including fix
   #first we set the python interpreters to match PYTHON_TARGETS (and ensure the versions we set are actually built)
-  PYTHON2=$(emerge --info | grep -oE '^PYTHON_TARGETS=".*(python[23]_[0-9]\s*)+"' | grep -oE 'python2_[0-9]' | cut -d\" -f2 | cut -d" " -f 1 |sed 's#_#.#')
   #PYTHON_SINGLE_TARGET is the *main* python3 implementation
-  PYTHON3=$(emerge --info | grep -oE '^PYTHON_SINGLE_TARGET=".*(python3_[0-9]+\s*)+"' | grep -oE 'python3_[0-9]+' | cut -d\" -f2 | sed 's#_#.#')
-  if [ -z "${PYTHON2}" ]; then
-    printf "Detected Python 2 is disabled\n"
-    printf "From PYTHON_TARGETS: %s\n" "$(emerge --info | grep '^PYTHON_TARGETS')"
-    printf "This is a good thing :-)\n"
-  fi
+  PYTHON3="$(portageq envvar PYTHON_SINGLE_TARGET | sed 's#_#.#')"
+  #PYTHON3="$(emerge --info | grep --color=never -oE '\bPYTHON_SINGLE_TARGET="[^"]+"' | grep --color=never -oE 'python3_[0-9]+' | sed 's#_#.#')"
   if [ -z "${PYTHON3}" ]; then
     printf "Failed to autodetect PYTHON_TARGETS\n"
     printf "Detected Python 3: %s" "${PYTHON3:-none}"
@@ -499,12 +533,17 @@ main_checks() {
     printf "This is fatal, python3 support is required, it is %s\n" "$(date +'%Y')"
     exit 1
   fi
-  "${PYTHON3}" -c "from _multiprocessing import SemLock" || emerge -1 python:"${PYTHON3#python}"
-
-  #fix python2, if it's even requested
-  if [ -n "${PYTHON2}" ]; then
-    "${PYTHON2}" -c "from _multiprocessing import SemLock" || emerge -1 python:"${PYTHON2#python}"
+  if ! "${PYTHON3}" --version > /dev/null 2>&1; then
+    emerge -1 python:"${PYTHON3#python}"
   fi
+  if ! "${PYTHON3}" -c "from _multiprocessing import SemLock"; then
+    emerge -1 python:"${PYTHON3#python}"
+  fi
+  if ! "${PYTHON3}" --version > /dev/null 2>&1 || ! "${PYTHON3}" -c "from _multiprocessing import SemLock"; then
+    printf 'The selected PYTHON_SINGLE_TARGET %s does not seem to be functional.  Aborting for safety.\n' "${PYTHON3}"
+    exit 1
+  fi
+
 
   #always update portage as early as we can (after making sure python works)
   emerge --update --newuse --oneshot --changed-deps --newrepo portage || safe_exit
@@ -623,6 +662,16 @@ main_checks() {
     printf "Removing prompt_toolkit, replaced by prompt-toolkit\n"
     emerge -C dev-python/prompt_toolkit
   fi
+  removeme16=$(portageq match / '<media-tv/v4l-utils-1.26')
+  if [ -n "${removeme16}" ]; then
+    printf "Removing media-tv/v4l-utils, replaced by media-libs/libv4l\n"
+    emerge -C "<media-tv/v4l-utils-1.26"
+  fi
+  removeme17=$(portageq match / 'net-dns/bind-tools')
+  if [ -n "${removeme17}" ]; then
+    printf "Removing net-dns/bind-tools, merged into net-dns/bind\n"
+    emerge -C "net-dns/bind-tools"
+  fi
 
   #before main upgrades, let's set a good java-vm
   set_java
@@ -681,8 +730,8 @@ main_upgrades() {
   if portageq list_preserved_libs /; then
     FEATURES="-getbinpkg" emerge @preserved-rebuild --usepkg=n --buildpkg=y || safe_exit
   fi
-  FEATURES="-getbinpkg" smart-live-rebuild 2>&1 || safe_exit
-  revdep-rebuild -i -v -- --usepkg=n --buildpkg=y || safe_exit
+  FEATURES="-getbinpkg" smart-live-rebuild -- --quiet 2>&1 || safe_exit
+  revdep-rebuild -i -v -- --quiet --usepkg=n --buildpkg=y || safe_exit
   if ! emerge --deep --update --newuse -kb --changed-deps --newrepo @world; then
     emerge --deep --update --newuse -kb --changed-deps --newrepo --with-bdeps=y @world || safe_exit
   fi
@@ -707,46 +756,42 @@ grub_safety_check() {
   if [ ! -d /sys/firmware/efi ]; then
     # Only efi safety checks are implemented
     return 0
-  else
-    efi_uuid="$(efibootmgr -v | grep -i pentoo | awk -F',' '{print $3}')"
-    mount_point="$(findmnt --source PARTUUID="${efi_uuid}" --output TARGET --noheadings)"
-    if [ ! -d "${mount_point}" ]; then
-      printf "Unable to find mounted efi partition, please report this!!!\n"
-    fi
+  fi
+  efi_uuid="$(efibootmgr -v | grep -i pentoo | awk -F',' '{print $3}')"
+  if [ -z "${efi_uuid:-}" ]; then
+    printf "Unable to find Pentoo listed in the efi.  Skipping boot loader updates\n"
+    return 0
+  fi
+  mount_point="$(findmnt --source PARTUUID="${efi_uuid}" --output TARGET --noheadings)"
+  if [ ! -d "${mount_point}" ]; then
+    printf "Unable to find mounted efi partition, please report this!!!\n"
   fi
   # https://www.gentoo.org/support/news-items/2024-02-01-grub-upgrades.html
   # https://bugs.gentoo.org/925370
   if [ ! -f '/boot/grub/grub.cfg' ]; then
     printf "Unable to find /boot/grub/grub.cfg, unable to safety check your config.  Next boot may fail!\n"
     return 1
-  else
-    if grep -q -- '--is-supported' /boot/grub/grub.cfg; then
-      if [ ! -f '/boot/grub/x86_64-efi/efifwsetup.mod' ]; then
-        printf "Unable to find /boot/grub/x86_64-efi/efifwsetup.mod, unable to safety check your config.  Next boot may fail!\n"
-        return 1
+  fi
+  if grep -q -- '--is-supported' /boot/grub/grub.cfg; then
+    if [ ! -f '/boot/grub/x86_64-efi/efifwsetup.mod' ]; then
+      printf "Unable to find /boot/grub/x86_64-efi/efifwsetup.mod, unable to safety check your config.  Next boot may fail!\n"
+      return 1
+    fi
+    if ! strings /boot/grub/x86_64-efi/efifwsetup.mod | grep -q -- '--is-supported'; then
+      if [ -d "${mount_point}" ] && grub-install --efi-directory="${mount_point}" --recheck; then
+        printf "Successfully reinstalled grub to fix incompatibility in updated version\n"
       else
-        if strings /boot/grub/x86_64-efi/efifwsetup.mod | grep -q -- '--is-supported'; then
-          true
+        printf "WARNING WARNING WARNING\n"
+        printf "NEXT BOOT WILL FAIL\n"
+        printf "WARNING WARNING WARNING\n"
+        printf "You MUST reinstall grub before reboot\n"
+        if [ -d "${mount_point}" ]; then
+          printf "Required command is 'grub-install --efi-directory=%s --recheck' as root\n" "${mount_point}"
         else
-          if [ -d "${mount_point}" ] && grub-install --efi-directory="${mount_point}" --recheck; then
-            printf "Successfully reinstalled grub to fix incompatibility in updated version\n"
-          else
-            printf "WARNING WARNING WARNING\n"
-            printf "NEXT BOOT WILL FAIL\n"
-            printf "WARNING WARNING WARNING\n"
-            printf "You MUST reinstall grub before reboot\n"
-            if [ -d "${mount_point}" ]; then
-              printf "Required command is 'grub-install --efi-directory=%s --recheck' as root\n" "${mount_point}"
-            else
-              printf "Required command is 'grub-install --efi-directory=/your_efi_dir_here --recheck' as root\n"
-            fi
-            return 1
-          fi
+          printf "Required command is 'grub-install --efi-directory=/your_efi_dir_here --recheck' as root\n"
         fi
+        return 1
       fi
-    else
-      # This part of the check passes because we didn't find anything broken yet
-      true
     fi
   fi
 
@@ -754,7 +799,7 @@ grub_safety_check() {
   for grubmod in /boot/grub/*-efi/*.mod; do
     if ! cmp -s "${grubmod}" "/usr/lib/grub${grubmod##/boot/grub}"; then
       if [ -d "${mount_point}" ] && grub-install --efi-directory="${mount_point}" --recheck; then
-        printf "Successfully reinstalled grub to fix incompatibility in updated version"
+        printf "Successfully reinstalled grub to fix incompatibility in updated version\n"
       else
         printf "/boot grub module %s is different from system version\n" "$(basename "${grubmod}")"
         printf "This could lead to boot failure, it is recommended to reinstall grub before reboot\n"
@@ -842,6 +887,14 @@ umount_boot
 # Warn users who have way too many kernel sources
 if [ "$(find /usr/src/ -mindepth 1 -maxdepth 1 -type d | grep -c '/usr/src/linux-*')" -gt 2 ]; then
   printf 'Found more than two sets of kernel sources, you may wish to manually clean out the old ones in "/usr/src/linux-*".\n'
+fi
+# Warn users who have way too many modules
+if [ "$(find /lib/modules/ -mindepth 1 -maxdepth 1 -type d | grep -c '/lib/modules/')" -gt 2 ]; then
+  printf 'Found more than two sets of kernel modules, you may wish to manually clean out the old ones in "/lib/modules/".\n'
+fi
+
+if [ "${PROFILE_REBUILD:-0}" = "1" ]; then
+  print_rebuild_notice
 fi
 
 exit_code="0"

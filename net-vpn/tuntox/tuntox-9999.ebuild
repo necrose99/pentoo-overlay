@@ -1,7 +1,7 @@
 # Copyright 1999-2022 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 inherit systemd
 
@@ -23,7 +23,7 @@ SLOT="0"
 IUSE="systemd"
 
 RDEPEND="
-	dev-libs/libevent:=[threads]
+	dev-libs/libevent:=[threads(+)]
 	net-libs/tox"
 
 DEPEND="${RDEPEND}"

@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{12..14} )
 inherit python-single-r1
 
 DESCRIPTION="Firmware and research tools for nRF24LU1+ based USB dongles and breakout boards"
@@ -24,7 +24,7 @@ REQUIRED_USE=${PYTHON_REQUIRED_USE}
 DEPEND="dev-embedded/sdcc[device-lib,mcs51]"
 RDEPEND="${DEPEND}
 	${PYTHON_DEPS}
-	dev-embedded/platformio[${PYTHON_SINGLE_USEDEP}]
+	dev-embedded/platformio
 	$(python_gen_cond_dep '
 		dev-python/pyusb[${PYTHON_USEDEP}]
 	')"

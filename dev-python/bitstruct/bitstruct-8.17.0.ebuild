@@ -3,8 +3,8 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..12} )
 DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_EXT=1
 inherit distutils-r1 pypi
 
@@ -16,7 +16,3 @@ SLOT="0"
 KEYWORDS="amd64 ~arm64 x86"
 
 RESTRICT="test"
-
-RDEPEND=""
-DEPEND="${RDEPEND}"
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"

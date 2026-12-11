@@ -1,9 +1,9 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-USE_RUBY="ruby31 ruby32"
+USE_RUBY="ruby33"
 RSPEC_VERSION="3"
 inherit ruby-ng systemd
 
@@ -38,6 +38,7 @@ ruby_add_rdepend "dev-ruby/dm-migrations
 		dev-ruby/dm-sqlite-adapter
 		dev-ruby/dm-timestamps
 		dev-ruby/dm-validations
+		>=dev-ruby/data_objects-0.10.17-r1
 		dev-ruby/louis
 	development? ( dev-ruby/pry
 			${test_deps} )"

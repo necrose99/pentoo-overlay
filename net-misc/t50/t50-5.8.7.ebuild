@@ -1,10 +1,10 @@
 # Copyright 1999-2019 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 DESCRIPTION="Mixed Packet Injector & Network Stress Testing Tool"
-HOMEPAGE="https://github.com/merces/t50"
+HOMEPAGE="https://gitlab.com/fredericopissarra/t50"
 
 HASH_COMMIT="7e204662dacf0dcd46fd9a0b853efb72f2ce6c91"
 SRC_URI="https://gitlab.com/fredericopissarra/t50/-/archive/v${PV}/${P}.tar.gz"

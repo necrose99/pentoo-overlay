@@ -1,11 +1,11 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 #never ever ever have more than one ruby in here
 #TODO: use ruby-single instead?
-USE_RUBY="ruby31"
+USE_RUBY="ruby33"
 inherit ruby-ng multiprocessing
 
 if [[ ${PV} == "9999" ]] ; then
@@ -40,7 +40,7 @@ ruby_add_bdepend "${RUBY_COMMON_DEPEND}"
 
 COMMON_DEPEND="
 	app-arch/xz-utils
-	dev-db/postgresql:*[server]
+	dev-db/postgresql:*[server(+)]
 	dev-db/sqlite
 	|| ( app-crypt/johntheripper-jumbo >=app-crypt/johntheripper-1.7.9-r1[-minimal(-)] )
 	dev-libs/libffi
@@ -49,7 +49,7 @@ COMMON_DEPEND="
 	dev-libs/openssl
 	net-analyzer/nmap
 	net-libs/libpcap
-	sys-libs/zlib"
+	virtual/zlib"
 RDEPEND+=" ${COMMON_DEPEND}
 	>=app-eselect/eselect-metasploit-0.16"
 DEPEND+=" ${COMMON_DEPEND}"

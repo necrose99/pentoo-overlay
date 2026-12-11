@@ -1,7 +1,7 @@
 # Copyright 1999-2022 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 MY_PN="kaleido"
 
@@ -26,6 +26,9 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 S="${WORKDIR}/"
 INSTALLDIR="/opt/kaleido"
+RESTRICT="strip"
+QA_PREBUILT="opt/kaleido/.*"
+QA_DT_NEEDED="opt/kaleido/.*"
 
 src_install() {
 	# application

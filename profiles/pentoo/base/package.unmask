@@ -8,7 +8,6 @@ dev-ruby/patch_finder
 
 #removing old stuff from gentoo but we want to keep it
 net-wireless/rtl_power_fftw
-net-wireless/gr-m2k
 net-wireless/libm2k
 dev-python/simplespectral
 dev-python/simplesoapy
@@ -20,8 +19,17 @@ app-misc/siglo
 dev-python/gatt-python
 net-wireless/kismet-rest
 net-wireless/kismetdb
-~dev-python/pydispatcher-2.0.5
 
 dev-python/grpcio
 dev-python/grpcio-tools
-dev-python/grpcio-testing
+
+#Gentoo is correctly deprecating this but we use it so keep it a while longer
+dev-ruby/typhoeus
+
+# Being removed from gentoo on 2026-04-18
+dev-python/dunamai
+
+dev-python/python3-saml
+
+# No revdeps left.  Removal on 2026-10-16
+dev-python/overrides

@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{12..14} )
 inherit python-single-r1
 
 DESCRIPTION="A tool for payloads generation that bypass common anti-virus solutions"
@@ -13,7 +13,6 @@ SRC_URI="https://github.com/Veil-Framework/Veil/archive/${PV}.tar.gz -> ${P}.tar
 S="${WORKDIR}/Veil-${PV}"
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="~amd64"
 IUSE="tools"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
@@ -52,7 +51,7 @@ src_install() {
 #	dosym "${EPREFIX}"/usr/$(get_libdir)/veil/Veil.py /usr/bin/veil
 	newbin - veil <<-EOF
 	#!/bin/sh
-	cd /usr/lib/veil
+	cd /usr/$(get_libdir)/veil || exit 1
 	python ./Veil.py \${@}
 	EOF
 }

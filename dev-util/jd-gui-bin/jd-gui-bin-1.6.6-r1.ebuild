@@ -1,7 +1,7 @@
 # Copyright 1999-2019 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 MY_PN="jd-gui"
 MY_P="${MY_PN}-${PV}"
@@ -9,7 +9,7 @@ MY_P="${MY_PN}-${PV}"
 inherit desktop
 
 DESCRIPTION="A standalone Java Decompiler GUI"
-HOMEPAGE="http://jd.benow.ca/"
+HOMEPAGE="https://java-decompiler.github.io/"
 SRC_URI="https://github.com/java-decompiler/jd-gui/releases/download/v${PV}/${MY_P}.jar"
 
 LICENSE="GPL-3"
