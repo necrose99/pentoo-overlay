@@ -1,3 +1,7 @@
+[![pkgcheck](https://github.com/pentoo/pentoo-overlay/actions/workflows/pkgcheck.yaml/badge.svg?event=schedule)](https://github.com/pentoo/pentoo-overlay/actions/workflows/pkgcheck.yaml)
+[![Pentoo Metapackage Installable](https://github.com/pentoo/pentoo-overlay/actions/workflows/pentoo-visibility.yaml/badge.svg?event=schedule)](https://github.com/pentoo/pentoo-overlay/actions/workflows/pentoo-visibility.yaml)
+[![Verify GPG](https://github.com/pentoo/pentoo-overlay/actions/workflows/verify-gpg.yaml/badge.svg?event=schedule)](https://github.com/pentoo/pentoo-overlay/actions/workflows/verify-gpg.yaml)
+
 # Pentoo Penetration Testing Overlay
 Gentoo overlay for security tools as well as the heart of the Pentoo Livecd
 
@@ -13,7 +17,7 @@ Pentoo is a Live CD and Live USB designed for penetration testing and security a
 Update the portage to the latest version
 
 ```
-emerge --sync
+emaint sync
 ```
 
 Make sure that eselect-repository and git are installed
@@ -34,17 +38,21 @@ Add Pentoo overlay
 eselect repository enable pentoo
 ```
 
-In case you have been already using layman as a repository manager, make sure to disable it since it has been deprecated by Gentoo:
 
-```
-layman -d pentoo
-```
-and then make sure to inspect and remove /etc/portage/repos.conf/layman.conf and /var/lib/layman.
 
+# Binary package mirrors
+
+| Mirror | | amd64_23.0s-hardened |
+| :-- | :-- | :-: |
+| [www.pentoo.ch](https://www.pentoo.ch/isos/Packages/) | primary, updated nightly | [![www.pentoo.ch](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-pentoo.ch.yaml/badge.svg)](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-pentoo.ch.yaml) |
+| [pentoo.glpgs.io](https://pentoo.glpgs.io/Packages/) | mirror | [![pentoo.glpgs.io](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-glpgs.yaml/badge.svg)](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-glpgs.yaml) |
+| [ftp.acc.umu.se](https://ftp.acc.umu.se/mirror/pentoo.ch/Packages/) | mirror | [![ftp.acc.umu.se](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-umu.yaml/badge.svg)](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-umu.yaml) |
+| [pentoo.osuosl.org](https://pentoo.osuosl.org/Packages/) | mirror | [![pentoo.osuosl.org](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-osuosl.yaml/badge.svg)](https://github.com/pentoo/pentoo-overlay/actions/workflows/mirror-osuosl.yaml) |
+
+Checked every 8 hours. The primary fails when it hasn't been updated in 3 days, and a mirror when it is more than a day behind the primary.
 
 
 Want to learn more? [See the wiki.](https://github.com/pentoo/pentoo-overlay/wiki)
 
 
-Discussion and support available on irc.freenode.net  **#pentoo**
-
+Discussion and support information available on https://pentoo.org/

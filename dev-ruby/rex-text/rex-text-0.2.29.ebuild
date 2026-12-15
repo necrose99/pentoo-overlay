@@ -1,8 +1,8 @@
 # Copyright 1999-2020 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
-USE_RUBY="ruby31 ruby32"
+EAPI=8
+USE_RUBY="ruby32 ruby33"
 
 # Specs are not bundled in the gem and upstream source is not tagged
 RUBY_FAKEGEM_RECIPE_TEST="none"

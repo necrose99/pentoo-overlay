@@ -1,9 +1,9 @@
 #still testing it
-net-wireless/qflipper
 
 net-wireless/dsd
 
 =net-wireless/trunk-recorder-4*
+=net-wireless/trunk-recorder-pro-9999 **
 
 net-wireless/wifipumpkin3
 
@@ -62,7 +62,6 @@ net-wireless/dump1090
 
 net-wireless/dump1090_sdrplus
 
-net-wireless/sdrtrunk
 
 net-wireless/blueman
 
@@ -70,12 +69,10 @@ net-wireless/bladerf
 net-wireless/bladerf-firmware
 net-wireless/bladerf-fpga
 net-wireless/hackrf-tools
-net-wireless/portapack-firmware
 net-wireless/portapack-mayhem
 net-wireless/compat-wireless
 net-wireless/crackle
 
-net-wireless/aircrack-ng
 ~net-wireless/airsnort-0.2.7e
 
 net-wireless/kismet
@@ -84,9 +81,6 @@ net-wireless/kismetmobiledashboard
 ~net-wireless/spectools-2016.01.1
 
 ~net-wireless/mfoc-0.10.7 ~amd64
-
-~net-wireless/pyrit-0.5.0
-~net-wireless/cpyrit-opencl-0.5.0
 
 net-wireless/multimode
 
@@ -163,7 +157,6 @@ net-wireless/afrag
 net-wireless/btscanner
 net-wireless/ipw2200
 net-wireless/linux-wlan-ng-modules
-net-wireless/mdk
 net-wireless/prism54
 net-wireless/ska
 net-wireless/ubertooth

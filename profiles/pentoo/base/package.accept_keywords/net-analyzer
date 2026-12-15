@@ -3,11 +3,10 @@
 net-analyzer/cameradar
 net-analyzer/cipherscan
 net-analyzer/commix
-net-analyzer/crackmapexec
+net-analyzer/NetExec
 net-analyzer/dirb
 net-analyzer/dirhunt
 =net-analyzer/dnsrecon-0.9*
-net-analyzer/droopescan
 net-analyzer/ffuf
 =net-analyzer/fierce-1.4*
 net-analyzer/findomain
@@ -22,7 +21,6 @@ net-analyzer/nikto
 net-analyzer/nmap-vulners
 net-analyzer/ntlmrecon
 net-analyzer/pwncat
-net-analyzer/recon-ng
 net-analyzer/serialusb
 =net-voip/sipvicious-0.3*
 net-analyzer/sitadel
@@ -41,8 +39,6 @@ net-analyzer/wpscan
 net-analyzer/xplico
 net-analyzer/xsstrike
 
-net-analyzer/GyoiThon **
-
 #OpenVAS
 net-analyzer/ospd-openvas
 net-analyzer/ospd
@@ -50,11 +46,6 @@ net-analyzer/gvm-tools
 
 ~dev-perl/SQL-Translator-0.110.230
 ~dev-perl/Package-Variant-1.3.2
-
-# dev-python/cloudscraper is not stable yet
-net-analyzer/maryam
-
-net-analyzer/NetExec
 
 ### Gentoo (unverified) ###
 
@@ -64,7 +55,6 @@ net-analyzer/ostinato
 net-analyzer/dnsenum
 net-analyzer/packit
 =net-analyzer/metasploit-9999 **
-=net-analyzer/metasploit-6* ~amd64
 net-analyzer/multimon-ng
 ~net-analyzer/aimsniff-0.9d
 ~net-analyzer/arpantispoofer-1.0.1.32
@@ -86,7 +76,7 @@ net-analyzer/hyenae
 ~net-analyzer/metagoofil-2.2
 ~net-analyzer/nbtscan-1.5.1
 ~net-analyzer/ncrack-0.4_alpha
-~net-analyzer/netdiscover-0.7
+~net-analyzer/netdiscover-0.20
 ~net-analyzer/netwag-5.39.0
 ~net-analyzer/netwox-5.39.0
 net-analyzer/nmap
@@ -105,7 +95,8 @@ net-analyzer/snort
 ~net-analyzer/sslsniff-0.8
 =net-analyzer/sslscan-1.11*
 ~net-analyzer/tcpdump-4.3.0
-~net-analyzer/thc-ipv6-3.2
+~net-analyzer/tcpreplay-4.5.2
+net-analyzer/thc-ipv6
 ~net-analyzer/thc-pptp-bruter-0.1.4
 ~net-analyzer/upnpscan-0.4
 ~net-analyzer/upnpwn-0.8.0

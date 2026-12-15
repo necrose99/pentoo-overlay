@@ -8,7 +8,7 @@ net-libs/libbtbb
 ~net-libs/libvidcap-0.2.1
 ~net-libs/netwib-5.39.0
 net-libs/libhackrf
-~net-libs/libosmo-dsp-0.4.0
+net-libs/libosmo-dsp
 ~net-libs/zeromq-3.2.4
 net-libs/cppzmq
 
@@ -31,3 +31,12 @@ net-libs/libpfring
 
 ~net-libs/libevhtp-1.2.18
 net-libs/libevhtp-haiwen
+
+#python 3.13
+~net-libs/libiio-0.26
+
+#media-video/obs-studio
+~net-libs/mbedtls-3.6.3.1
+
+# fixes installed headers, hopefully
+=net-libs/libwebsockets-4.5.8-r1

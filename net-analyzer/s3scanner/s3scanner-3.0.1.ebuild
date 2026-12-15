@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit python-single-r1 wrapper
 
@@ -19,6 +19,7 @@ else
 	SRC_URI="https://github.com/sa7mon/S3Scanner/archive/${HASH_COMMIT}.tar.gz -> ${P}.tar.gz"
 	KEYWORDS="~amd64"
 fi
+S="${WORKDIR}/S3Scanner-${HASH_COMMIT}"
 
 LICENSE="MIT"
 SLOT="0"
@@ -33,8 +34,6 @@ RDEPEND="${PYTHON_DEPS}
 	')"
 DEPEND="${RDEPEND}"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
-
-S="${WORKDIR}/S3Scanner-${HASH_COMMIT}"
 
 pkg_setup() {
 	python-single-r1_pkg_setup

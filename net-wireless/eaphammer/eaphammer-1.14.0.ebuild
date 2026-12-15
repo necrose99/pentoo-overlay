@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit python-r1
 
@@ -33,7 +33,7 @@ RDEPEND="$( python_gen_any_dep '
 	net-dns/dnsmasq
 	net-libs/libnfnetlink
 	dev-libs/libnl:3
-	net-wireless/hostapd[wpe]
+	net-wireless/hostapd[wpe(-)]
 
 	virtual/httpd-basic"
 DEPEND="${RDEPEND}"

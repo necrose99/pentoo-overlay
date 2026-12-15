@@ -1,4 +1,4 @@
-# Copyright 2004-2023 Gentoo Foundation.
+# Copyright 2004-2024 Gentoo Foundation.
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
@@ -8,22 +8,28 @@ LDFLAGS="${LDFLAGS} -Wl,--defsym=__gentoo_check_ldflags__=0"
 
 #Adding -frecord-gcc-switches to help track down packages which don't respect *FLAGS
 #should probably leave a note in /etc/portage/make.conf about keeping this when override
-CFLAGS="${CFLAGS} -O3 -frecord-gcc-switches -pipe"
-CXXFLAGS="${CXXFLAGS} -O3 -frecord-gcc-switches -pipe"
-FFLAGS="${FFLAGS} -O3 -frecord-gcc-switches -pipe"
-FCFLAGS="${FCFLAGS} -O3 -frecord-gcc-switches pipe"
+SPEEDFLAGS="-O3 -flto"
+WARNINGFLAGS="-frecord-gcc-switches -Wstringop-overread -Wformat -Wformat-security"
+#requires gcc-14 or higher
+SECURITYFLAGS="-fhardened -Wno-hardened"
+
+CFLAGS="${CFLAGS} -pipe ${SPEEDFLAGS} ${WARNINGFLAGS} ${SECURITYFLAGS}"
+CXXFLAGS="${CXXFLAGS} -pipe ${SPEEDFLAGS} ${WARNINGFLAGS} ${SECURITYFLAGS}"
+FFLAGS="${FFLAGS} -pipe ${SPEEDFLAGS} ${WARNINGFLAGS} ${SECURITYFLAGS}"
+FCFLAGS="${FCFLAGS} -pipe ${SPEEDFLAGS} ${WARNINGFLAGS} ${SECURITYFLAGS}"
 
 FEATURES="${FEATURES} usersandbox protect-owned userpriv userfetch fixlafiles news parallel-fetch sfperms unmerge-orphans unknown-features-warn usersync \
-      multilib-strict preserve-libs parallel-install -ebuild-locks binpkg-multi-instance -buildpkg-live splitdebug compressdebug"
+      multilib-strict preserve-libs parallel-install -ebuild-locks binpkg-multi-instance -buildpkg-live compressdebug"
 
 #for major use of binpkgs, we need to "fix" a few of gentoo's flaws:
 #a package built against kernel A will attempt to be used even when remerging on kernel B (often to hilarious consequences)
 #so we will define a long list of such packages and exclude them from being built and used (catch it on both ends to avoid issues)
 PENTOO_BINPKG_RESTRICTED="sys-kernel/ax88179_178a x11-drivers/ati-drivers x11-drivers/nvidia-drivers sys-fs/zfs-kmod sys-kernel/spl \
-			sys-power/bbswitch x11-drivers/xf86-video-virtualbox app-emulation/virtualbox-guest-additions dev-libs/pocl \
+			sys-power/bbswitch x11-drivers/xf86-video-virtualbox app-emulation/virtualbox-guest-additions \
 			app-emulation/virtualbox-modules app-emulation/vmware-modules app-emulation/open-vm-tools sys-kernel/genkernel dev-python/certifi \
 			sys-kernel/pentoo-sources dev-python/twisted-web net-analyzer/metasploit sci-libs/lapack-reference x11-base/xorg-drivers app-admin/genmenu \
-			net-wireless/rtl8812au_aircrack-ng media-libs/libepoxy net-wireless/gr-ieee802154 x11-libs/libva acct-user/* acct-group/* pentoo/* virtual/*"
+			net-wireless/rtl8812au_aircrack-ng media-libs/libepoxy net-wireless/gr-ieee802154 x11-libs/libva acct-user/* acct-group/* pentoo/* virtual/* \
+      x11-misc/xkeyboard-config"
 EMERGE_DEFAULT_OPTS="${EMERGE_DEFAULT_OPTS} --buildpkg-exclude \"${PENTOO_BINPKG_RESTRICTED}\" --usepkg-exclude \"${PENTOO_BINPKG_RESTRICTED}\""
 
 EMERGE_DEFAULT_OPTS="${EMERGE_DEFAULT_OPTS} --ask-enter-invalid --keep-going=y --binpkg-respect-use=y --tree --verbose --autounmask=n"
@@ -43,8 +49,6 @@ PORTAGE_IO_NICENESS="ionice -c 3 -p \${PID}"
 #tslib causes circular deps with libsdl2
 USE="${USE} X abi_x86_32 adns caps curl elogind fbcon gles2 gps lm-sensors lto lua lz4 lzip lzma lzo modules-sign networkmanager oss pentoo-full perl pulseaudio python ruby samba sqlite verify-sig vdpau vaapi vulkan wayland xattr xinerama zstd"
 
-USE="${USE} python_targets_python3_12"
-
 BOOTSTRAP_USE="${BOOTSTRAP_USE} cet http2 lto openmp"
 
 PORTAGE_BZIP2_COMMAND="lbzip2"
@@ -57,12 +61,31 @@ BINPKG_COMPRESS_FLAGS="-c -T0 -19"
 #mgorny suggested this speeds up sync, in my testing it makes a rather large difference
 PORTAGE_RSYNC_EXTRA_OPTS="--omit-dir-times"
 
-DISTDIR="${PORTDIR}/distfiles"
-PKGDIR="${PORTDIR}/packages"
+DISTDIR="/var/cache/distfiles"
+PKGDIR="/var/cache/binpkgs"
 
 ACCEPT_LICENSE="* -@EULA intel-ucode-20180807 FraunhoferFDK Intel-SDP Nordic-5"
 
 GPSD_PROTOCOLS="nmea0183 nmea2000"
 
+LUA_SINGLE_TARGET="-lua5-1 lua5-4"
+LUA_TARGETS="-lua5-1 lua5-4"
 
 L10N="en en-US"
+
+# These firmware files cause failure during module load
+# which sometimes goes on to lock up the kernel
+# but the hardware is mostly functional without them so for now
+# prevent breakage by not installing the firmware
+INSTALL_MASK="/lib/firmware/mediatek/BT_RAM_CODE_MT*.bin*"
+
+# Branding.eclass
+BRANDING_OS_NAME='Pentoo'
+BRANDING_OS_ID='pentoo'
+BRANDING_OS_ID_LIKE='gentoo'
+BRANDING_OS_HOME_URL='https://pentoo.org/'
+BRANDING_OS_SUPPORT_URL='https://pentoo.org/'
+BRANDING_OS_BUG_REPORT_URL='https://github.com/pentoo/pentoo-overlay/issues'
+BRANDING_OS_PRETTY_NAME='Pentoo Linux'
+
+ACCEPT_LICENSE="${ACCEPT_LICENSE} google-chrome"

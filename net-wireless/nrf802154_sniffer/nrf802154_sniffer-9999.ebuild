@@ -1,9 +1,9 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{12..14} )
 inherit python-r1
 
 DESCRIPTION="nRF-based 802.15.4 sniffer"
@@ -27,11 +27,15 @@ RDEPEND="${DEPEND}
 		$(python_gen_any_dep 'dev-python/pyserial[${PYTHON_USEDEP}]')"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
+src_prepare() {
+	sed -i "s#RCV_REGEX = 'received#RCV_REGEX = r'received#" nrf802154_sniffer/nrf802154_sniffer.py || die
+	default
+}
+
 src_install() {
 	insinto /usr/share/${PN}
-	doins nrf802154_sniffer/nrf802154_sniffer.hex
-	doins nrf802154_sniffer/nrf802154_sniffer_dongle.hex
+	doins nrf802154_sniffer/nrf802154_sniffer*.hex
 
-	exeinto "/usr/$(get_libdir)/wireshark/extcap"
+	exeinto "/usr/libexec/wireshark/extcap"
 	doexe nrf802154_sniffer/nrf802154_sniffer.py
 }

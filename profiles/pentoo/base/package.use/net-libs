@@ -21,3 +21,9 @@ net-libs/gnutls pkcs11 tools
 # "icu" is enabled in the desktop profile, the package has +idn
 # let's sync it:
 net-libs/libpsl icu -idn
+
+# npm required by dev-util/objection
+net-libs/nodejs npm system-icu
+
+# required by "net-fs/samba
+net-libs/ngtcp2 gnutls
