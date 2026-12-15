@@ -13,8 +13,9 @@ app-crypt/samdump2
 
 #Gentoo
 
-=app-crypt/yubikey-manager-qt-1.1* **
-~app-crypt/yubikey-manager-3.1.1
+=app-crypt/yubikey-manager-qt-1.2* **
+# required by stable dev-python/cryptography
+~app-crypt/yubikey-manager-5.0.0
 
 ~app-crypt/libykneomgr-0.1.8 **
 
@@ -40,8 +41,6 @@ app-crypt/gnupg-pkcs11-scd
 app-crypt/gpa
 app-crypt/gpgstats
 app-crypt/heimdal
-app-crypt/johntheripper
-app-crypt/johntheripper-jumbo
 app-crypt/keylookup
 app-crypt/keynote
 app-crypt/md4sum

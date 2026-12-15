@@ -5,7 +5,8 @@
 		<email>unknown@pentoo.ch</email>
 		<name>Author Unknown</name>
 	</maintainer>
-	<use>
-		<flag name="brotli">Add Brotli support</flag>
-	</use>
+	<upstream>
+		<remote-id type="github">evansd/whitenoise</remote-id>
+		<remote-id type="pypi">whitenoise</remote-id>
+	</upstream>
 </pkgmetadata>

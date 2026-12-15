@@ -1,15 +1,4 @@
-#vlc bluray
-=dev-libs/libudfread-1.1*
-
-#python 3.9
-~dev-libs/gobject-introspection-1.66.1
-~dev-libs/gobject-introspection-common-1.66.1
-=dev-libs/libpeas-1.28.0
-=dev-libs/libpeas-1.28.0-r100
-
 ### Pentoo ##############
-
-~dev-libs/libguytools2-2.1.0
 
 #libvshadow
 dev-libs/libcerror
@@ -33,26 +22,19 @@ dev-libs/libfwnt
 dev-libs/libfmapi
 dev-libs/libsmdev
 
-#kismet
-dev-libs/protobuf amd64
-
-#frida-gum
-dev-libs/libdwarf
-
 ### Gentoo ############
 #usbguard
 =dev-libs/pegtl-2.8*
-=dev-libs/capstone-4.0*
+=dev-libs/capstone-5.0*
 =dev-libs/libnfc-1.8*
 
-#opencl stuff unversioned and not by accident
 dev-libs/intel-neo
-dev-libs/opencl-icd-loader
 dev-libs/opencl-clang
+=dev-libs/pocl-7.2*
 dev-libs/rocclr
-dev-libs/rocm-opencl-runtime
-dev-libs/rocr-runtime
-dev-libs/rocm-comgr
-dev-libs/rocm-device-libs
-dev-util/rocm-cmake
-dev-libs/roct-thunk-interface
+dev-libs/rocm-core
+=dev-libs/rocm-opencl-runtime-7*
+=dev-libs/rocr-runtime-7*
+=dev-libs/rocm-comgr-7*
+=dev-libs/rocm-device-libs-7*
+=dev-libs/roct-thunk-interface-7*

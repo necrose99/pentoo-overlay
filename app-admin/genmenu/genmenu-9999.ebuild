@@ -1,9 +1,9 @@
-# Copyright 1999-2020 Gentoo Authors
+# Copyright 1999-2023 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-PYTHON_COMPAT=( python3_{7,8,9} )
+PYTHON_COMPAT=( python3_{12..14} )
 inherit python-single-r1
 
 DESCRIPTION="a tool for generating freedesktop-compliant menus"
@@ -24,7 +24,7 @@ fi
 
 #gnome-base/gnome-menus"
 DEPEND="${PYTHON_DEPS}
-		$(python_gen_cond_dep ' dev-python/lxml[${PYTHON_MULTI_USEDEP}] ')"
+		$(python_gen_cond_dep ' dev-python/lxml[${PYTHON_USEDEP}] ')"
 RDEPEND="${DEPEND}"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 

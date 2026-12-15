@@ -1,6 +1,9 @@
-net-wireless/create_ap
+#still testing it
 
-net-wireless/dsdcc
+net-wireless/dsd
+
+=net-wireless/trunk-recorder-4*
+=net-wireless/trunk-recorder-pro-9999 **
 
 net-wireless/wifipumpkin3
 
@@ -12,6 +15,7 @@ net-wireless/blue_hydra
 net-wireless/btle-sniffer
 
 #most of the pentoo-radio stuff has no stable at all so it all lives in here for now
+net-wireless/ice9-bluetooth-sniffer
 net-wireless/libxtrx
 net-wireless/libxtrxll
 net-wireless/libxtrxdsp
@@ -23,7 +27,7 @@ net-wireless/killerbee
 net-wireless/kalibrate-hackrf **
 net-wireless/op25
 net-wireless/rtl-sdr
-net-wireless/chirp
+net-wireless/gr-mixalot
 
 net-wireless/virtualradar-bin
 net-wireless/uhd
@@ -32,17 +36,16 @@ net-wireless/suwidgets
 net-wireless/sigutils
 net-wireless/suscan
 
-net-wireless/sdrangel
+=net-wireless/sdrplay-2.13*
 
-=net-wireless/gnuradio-3.8*
+net-wireless/gr-air-modes
 net-wireless/gr-ieee802154
 net-wireless/gr-rds
-~net-wireless/gr-iio-0.3_p20191219
 dev-python/wxpython:4.0
 net-wireless/gr-osmosdr
 net-wireless/gr-iqbal
 ~dev-python/matplotlib-3.1.2
-~net-wireless/gr-paint-0.0_p20200517
+net-wireless/gr-paint
 
 ~net-wireless/orinoco-fwutils-0.3 **
 
@@ -59,27 +62,17 @@ net-wireless/dump1090
 
 net-wireless/dump1090_sdrplus
 
-net-wireless/sdrtrunk-bin
-
-net-wireless/sdrtrunk
-dev-java/openjdk-bin:15
-virtual/jdk:15
-
-net-wireless/wireless-regdb
 
 net-wireless/blueman
 
 net-wireless/bladerf
-net-wireless/yatebts
 net-wireless/bladerf-firmware
 net-wireless/bladerf-fpga
 net-wireless/hackrf-tools
-net-wireless/portapack-firmware
 net-wireless/portapack-mayhem
 net-wireless/compat-wireless
 net-wireless/crackle
 
-net-wireless/aircrack-ng
 ~net-wireless/airsnort-0.2.7e
 
 net-wireless/kismet
@@ -89,17 +82,15 @@ net-wireless/kismetmobiledashboard
 
 ~net-wireless/mfoc-0.10.7 ~amd64
 
-~net-wireless/pyrit-0.5.0
-~net-wireless/cpyrit-opencl-0.5.0
-
 net-wireless/multimode
 
+net-wireless/srsran
+net-wireless/srsran2
 
 #below here likely needs cleanup
 #### Gentoo (to be cleaned)
 
 net-wireless/lorcon
-net-wireless/srslte
 net-wireless/gr-scan
 net-wireless/limesuite
 net-wireless/rfcat
@@ -137,11 +128,8 @@ net-wireless/b43-fwcutter
 net-wireless/bcm43xx-fwcutter
 net-wireless/bluez-firmware
 net-wireless/bluez-hcidump
-net-wireless/broadcom-firmware-downloader
-net-wireless/broadcom-firmware-installer
 net-wireless/bss
 net-wireless/fsam7400
-net-wireless/grimwepa
 net-wireless/haraldscan
 net-wireless/intel-wimax-network-service
 net-wireless/intel-wimax-tools
@@ -169,7 +157,6 @@ net-wireless/afrag
 net-wireless/btscanner
 net-wireless/ipw2200
 net-wireless/linux-wlan-ng-modules
-net-wireless/mdk
 net-wireless/prism54
 net-wireless/ska
 net-wireless/ubertooth

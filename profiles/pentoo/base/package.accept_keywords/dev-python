@@ -3,23 +3,13 @@
 dev-python/bluepy
 #killerbee
 dev-python/rangeparser
-
-#waiting for h11
-dev-python/httpcore
-dev-python/httpx
+#lief dep
+~dev-python/pydantic-2.12.5
 
 dev-python/cmake-converter
 
-#required by app-exploits/ropper
-dev-python/filebytes
+=dev-python/pyotherside-1.6* ~amd64
 
-~dev-python/pyscard-1.9.9
-~dev-python/pyotherside-1.5.9 ~amd64
-#needed by ipython
-~dev-python/backcall-0.1.0
-
-~dev-python/rdflib-4.2.2
-#gentoo is just old as shit
 #apple_bleee
 dev-python/fleep
 dev-python/ctypescrypto
@@ -33,96 +23,49 @@ dev-python/simplekml
 dev-python/pygeoif
 dev-python/fastkml
 
-#qspectrumanalyzer
-~dev-python/pyqtgraph-0.10.0
-dev-python/pyFFTW
-dev-python/qt-py
-dev-python/simplespectral
-dev-python/simplesoapy
-
 #required by veil-evasion
-=dev-python/pyinstaller-3*
 
 #required by "yubioath-desktop"
 dev-python/pycopy-binascii
 
-#required by net-analyzer/crackmapexec
+#required by net-analyzer/NetExec
 #pentoo packages
 dev-python/impacket
 dev-python/pypsrp
 dev-python/lsassy
-dev-python/pywerview
-#Gentoo
-~dev-python/paramiko-2.7.2
-~dev-python/neo4j-4.2.0
 
 ############ Gentoo unstable ======================
 ~dev-python/ldap3-2.7
-~dev-python/requests-credssp-1.2.0 ~amd64
+~dev-python/requests-credssp-2.0.0 ~amd64
 ~dev-python/nltk-2.0.1_rc1
 =dev-python/pyusb-1.0*
 ~dev-python/gst-python-0.10.22
 ~dev-python/pysvn-1.7.8
 =dev-python/intervaltree-3.1*
 
-#gnuradio
-~dev-python/markdown-2.1.1
-~dev-python/pybind11-2.5.0
-~dev-python/breathe-4.14.1
-
 #required by wapiti
 ~dev-python/requests-1.2.3
 ~dev-python/charade-1.0.3
 ~dev-python/yaswfp-0.9.3
-=dev-python/tld-0.12*
 =dev-python/requests-ntlm-1.1*
 =dev-python/ntlm-auth-1*
 
-#requied by mitmproxy
-dev-python/pyasn1
-~dev-python/blinker-1.4
-~dev-python/construct-2.8.10
-~dev-python/cryptography-2.9
-~dev-python/dataclasses-0.7
-=dev-python/h11-0.11*
-~dev-python/html2text-2016.5.29
-~dev-python/hyper-h2-3.0.1
-~dev-python/hyperframe-5.1.0
-~dev-python/kaitaistruct-0.9
-~dev-python/netlib-0.10
-~dev-python/pillow-2.3.0
-~dev-python/publicsuffix-2.20191221
+#required by mitmproxy
+dev-python/publicsuffix amd64
 dev-python/pyopenssl amd64
-~dev-python/pyperclip-1.6.0
-~dev-python/ruamel-base-1.0.0
-~dev-python/ruamel-yaml-0.16.10
-~dev-python/ruamel-yaml-clib-0.2.0
-~dev-python/typing-3.5.2.2 **
-~dev-python/urwid-2.0.1
-~dev-python/watchdog-0.8.3-r1
-=dev-python/wsproto-1*
-dev-python/protobuf-python amd64
+dev-python/kaitaistruct amd64
+dev-python/mitmproxy-wireguard amd64
 
 # required by net-misc/sherlock
-~dev-python/futures-2.1.5
-~dev-python/requests-futures-1.0.0
 
 #binwalk
 #https://github.com/matplotlib/matplotlib/commit/655c513a5e5440014677ee5afb08b0efa39f8e16
 ~media-libs/qhull-2015.2
 ~dev-python/cycler-0.10.0
-~dev-python/versioneer-0.16
 ~dev-python/subprocess32-3.2.7
-
-#required by net-analyzer/recon-ng
-~dev-python/mechanize-0.4.3
-~dev-python/flasgger-0.9.4
-=dev-python/rq-1.5*
-=dev-python/redis-py-3.5*
 
 #wafwoof
 =dev-python/pluginbase-1.0*
-
 
 # required by net-analyzer/owtf-2.0a::pentoo
 ~dev-python/cookies-2.2.1
@@ -133,7 +76,6 @@ dev-python/protobuf-python amd64
 ~dev-python/PyVirtualDisplay-0.2
 
 # require by krackattacks-test-ap-ft
-
 dev-python/pyDes
 
 #Tiredful-API
@@ -142,9 +84,7 @@ dev-python/pyDes
 ~dev-python/django-oauth-plus-2.2.8
 ~dev-python/oauthlib-2.0.3
 ~dev-python/django-1.11.2
-~dev-python/coreapi-2.3.3
 ~dev-python/itypes-1.1.0
-~dev-python/coreschema-0.0.4
 
 ~dev-python/pynacl-1.2.0
 
@@ -179,7 +119,6 @@ dev-python/Js2Py
 dev-python/sqlalchemy_mixins
 dev-python/PyVirtualDisplay
 
-~dev-python/pyyaml-3.13
 ~dev-python/pyjsparser-2.5.2
 ~dev-python/selenium-3.13.0
 ~dev-python/hrt-0.1.0
@@ -189,10 +128,6 @@ dev-python/PyVirtualDisplay
 #16.0 used for pycrypto -> pycryptodome migration
 ~dev-python/dnspython-1.16.0
 
-#required by net-analyzer/droopescan
-~dev-python/cement-2.10
-~dev-python/pystache-0.5.4
-
 # required by net-analyzer/dirhunt
 ~dev-python/geoip2-python-3.0.0
 ~dev-python/proxy-db-0.2.5
@@ -201,27 +136,23 @@ dev-python/PyVirtualDisplay
 ~dev-python/fuzzywuzzy-0.18.0
 
 dev-python/splinter
-~dev-python/terminaltables-3.1.0
 ~dev-python/selenium-3.141.0
-
-#broken https://bugs.gentoo.org/684734
-#~dev-python/pydispatcher-2.1.2
 
 #required by qark
 ~dev-python/javalang-0.12.0
-
-# required by net-analyzer/tplmap
-~dev-python/pyyaml-5.1.2
 
 dev-python/interfax
 ~dev-python/inflection-0.3.1
 
 #required by theHarvester
+~dev-python/lxml-4.6.4
 dev-python/shodan
 dev-python/grequests
-dev-python/plotly
 dev-python/aiomultiprocess
 dev-python/aiosqlite
+=dev-python/starlette-0.19*
+=dev-python/starlette-0.20*
+=dev-python/starlette-0.21*
 
 #Gentoo unstable
 =dev-python/click-plugins-1*
@@ -229,28 +160,9 @@ dev-python/aiosqlite
 ~dev-python/typed-ast-1.3.1
 ~dev-python/mypy_extensions-0.4.1
 ~dev-python/mypy-0.701
-~dev-python/aiodns-2.0.0
+dev-python/aiodns amd64
 ~dev-python/texttable-1.6.2
-=dev-python/pycares-3.1*
-
-#=app-forensics/spiderfoot-2.12.0
-# required by app-forensics/spiderfoot
-~dev-python/adblockparser-0.7
-~dev-python/cheroot-6.5.4
-~dev-python/cherrypy-17.4.1
-~dev-python/exifread-2.2.0
-~dev-python/ipwhois-1.0.0
-~dev-python/jaraco-functools-1.20
-~dev-python/phonenumbers-8.3.1
-~dev-python/portend-2.2
-~dev-python/pygexf-0.2.2
-~dev-python/python-docx-0.8.10
-~dev-python/python-pptx-0.6.18
-~dev-python/python-secure-0.2.1
-~dev-python/python-whois-0.7.2
-~dev-python/tempora-1.14.1
-~dev-python/zc-lockfile-1.4
-~net-libs/stem-1.7.1
+dev-python/pycares amd64
 
 #required by net-analyzer/GyoiThon
 ~dev-python/hyperlink-18.0.0
@@ -260,8 +172,7 @@ dev-python/aiosqlite
 #~dev-python/decorator-4.4.0
 ~dev-python/queuelib-1.5.0
 ~dev-python/cchardet-2.1.4
-~dev-python/parsel-1.5.1
-#~dev-python/jinja-2.10.1
+=dev-python/parsel-1*
 #~dev-python/msgpack-0.6.1
 #~dev-python/bottleneck-1.2.1
 
@@ -271,34 +182,9 @@ dev-python/Protego
 #~dev-python/pandas-0.24.1
 #=dev-python/urllib3-1.25*
 ~dev-python/requests-file-1.4.3
-~dev-python/tldextract-2.2.1
-
-#nessus api
-dev-python/nessrest
-
-# old seafile-pro requirements
-#~dev-python/django-redis-4.10.0
-#dev-python/jsonfield
-#dev-python/django-statici18n
-#dev-python/djangorestframework
-#dev-python/django_compressor
-#dev-python/rcssmin
-#dev-python/django-post_office-haiwen
-#dev-python/django-constance-haiwen
-#dev-python/rjsmin
-#dev-python/django-formtools
-#dev-python/python-cas-haiwen
-#dev-python/social-auth-core
-#~dev-python/python3-openid-3.1.0
-#~dev-python/python3-saml-1.9.0
-#dev-python/django-webpack-loader
-#dev-python/captcha
 
 #required by gvm-tools / openvas
 dev-python/python-gvm
-
-# required by pwndbg
-~dev-python/psutil-4.4.2
 
 #required by openscap
 dev-python/json2html
@@ -309,93 +195,67 @@ dev-python/parse
 dev-python/fpdf
 dev-python/dlib
 dev-python/pyppeteer
-dev-python/spry
 dev-python/requests-html
 dev-python/fake-useragent
 dev-python/face_recognition
 dev-python/face_recognition_models
-dev-python/websockets
 dev-python/pyee
 #gentoo unstable
 ~dev-python/cairocffi-0.9.0
 ~dev-python/weasyprint-51
 
-# required by dwarf-debugger (argument)
-~dev-python/requests-2.22.0
-~dev-python/pyperclip-1.7.0
-
 #faraday
 dev-python/webapp2
 ~dev-python/Flask-KVSession-0.6.2
 
-~dev-python/html2text-2019.9.26
-
+#pentoo
 dev-python/syslog-rfc5424-formatter
 dev-python/nplusone
 dev-python/faraday-plugins
-#=dev-python/python-sqlparse-0.3*
 dev-python/filteralchemy-fork
 dev-python/webargs
 dev-python/flask-session
 dev-python/marshmallow-sqlalchemy
-=dev-python/flask-1.1*
+
 dev-python/sqlalchemy_schemadisplay
 dev-python/filedepot
 dev-python/pypcapfile
-
 dev-python/flask-classful
 dev-python/flask-restless
 
-# required by app-exploits/enumdb
-dev-python/ipparser
-
-# required by "net-analyzer/GyoiThon
-
 # required by dev-util/mobsf
-dev-python/google-play-scraper
-dev-python/pdfkit
 dev-python/whitenoise
 dev-python/shelljob
 dev-python/oscrypto
 dev-python/http-tools
 dev-python/IP2Location
+~dev-python/wcmatch-8.3
+=dev-python/plotly-5*
+=dev-python/python3-saml-1.16*
 
 # required by net-analyzer/s3scanner
 ~dev-python/coloredlogs-10.0
 ~dev-python/pytest-xdist-1.31.0
-~dev-python/s3transfer-0.3.1
 
 # required by net-analyzer/cipherscan
 ~dev-python/tlslite-ng-0.7.5
 
-# required by net-analyzer/gitgraber
-~dev-python/python-crontab-20191023
-
-# required by proton
-dev-python/playsound
-
-#wifipumpkin3
+# wifipumpkin3
 ~dev-python/config-0.3.9
 ~dev-python/pygtail-0.7.0
 ~dev-python/libarchive-c-2.7
 ~dev-python/scapy-http-1.8
 ~dev-python/service_identity-16.0.0
-=dev-python/loguru-0.5*
+# androguard
+=dev-python/loguru-0.7*
 
-#required by rfcat
-=dev-python/pyside2-5.14*
-=dev-python/shiboken2-5.14*
+# required by rfcat
+=dev-python/pyside2-5.15*
+=dev-python/shiboken2-5.15*
 
 # requierd by net-analyzer/cottontail
 ~dev-python/verboselogs-1.7
 ~dev-python/coloredlogs-10.0
-
-# required by app-exploits/wesng
-~dev-python/MechanicalSoup-0.12.0
-
-#required to get >dev-python/setuptools-46.0.0
-#https://bugs.gentoo.org/730952
-~dev-python/zope-interface-5.1.0
 
 # required by stegoveritas (argument)
 dev-python/stegoveritas-py010parser
@@ -406,12 +266,114 @@ dev-python/apng
 #required by sqlmap atlas
 =dev-python/humanfriendly-9*
 
-app-admin/opensnitch
-=dev-python/grpcio-tools-1.32*
-
 #empire
+<dev-python/jq-1.6 ~amd64
 =dev-python/python-socketio-5*
 =dev-python/python-engineio-4*
+dev-python/simple-websocket
+dev-python/pyvnc
+dev-python/antlr4-python3-runtime
+dev-python/terminaltables3
 
 #objection
 =dev-python/semver-2*
+
+#dev-ruby/nokogiri-1.11.4 requires >=dev-libs/libxml2-2.9.12
+=dev-libs/libxml2-2.9.12-r2
+
+#=dev-python/rich-10*
+
+#required by eagleeye
+=dev-python/weasyprint-53*
+~sci-libs/dlib-19.22
+~dev-python/pydyf-0.1.2
+
+#required by maryan
+=dev-python/cloudscraper-1.2*
+
+#required by winacl
+~dev-python/cryptography-38.0.1
+
+#dev-python/jsbeautifier
+~dev-python/editorconfig-0.12.4
+
+#required by androguard
+dev-python/pydot amd64
+~dev-python/debugpy-1.8.0
+
+
+#required by stable >dev-python/cryptography-40
+~dev-python/fido2-1.1.1
+~dev-python/pyopenssl-23.1.0
+
+# Gentoo unstable for bardapi
+dev-python/browser-cookie3
+
+#nanovna-saver
+~dev-python/PyQt6-6.5.2
+
+# needed for newer dev-python/pyparsing
+~dev-python/matplotlib-3.7.2
+
+# dnsrecon
+=dev-python/loguru-0*
+=dev-python/ujson-5.11*
+
+# required by dev-util/lief and python 3.14
+~dev-python/pydantic-2.12.3
+
+# required by app-pda/pymobiledevice3
+dev-python/asgi-webdav ~amd64
+dev-python/pmd-pytcp ~amd64
+dev-python/pykdebugparser ~amd64
+dev-python/bytestruct ~amd64
+dev-python/apple-symbols ~amd64
+dev-python/ansilogs ~amd64
+dev-python/pycrashreport ~amd64
+dev-python/questionary ~amd64
+dev-python/ipsw-parser ~amd64
+dev-python/opack2 ~amd64
+# needed by dev-python/asgi-webvav
+dev-python/httptools ~amd64
+dev-python/httpx-kerberos ~amd64
+dev-python/icecream ~amd64
+dev-python/asgi-middleware-static-file ~amd64
+dev-python/dataclass-wizard ~amd64
+# needed by dev-python/dataclass-wizard
+dev-python/pytimeparse ~amd64
+
+# required by app-pda/pymobiledevice3 10.7.4-11.32.0
+dev-python/fastapi ~amd64
+
+# required by app-pda/pymobiledevice3 9.22.0-11.15.5
+dev-python/xonsh ~amd64
+
+#dev-python/editor ~amd64
+# needed by dev-python/editor
+#dev-python/tdir ~amd64
+
+# required by dev-python/protobuf-7
+~dev-python/grpcio-1.82.1
+~dev-python/grpcio-tools-1.82.1
+
+# required by dev-python/pyghidra-mcp (argument)
+=dev-python/chromadb-1.5*
+=dev-python/durationpy-0.11*
+=dev-python/importlib-resources-7.1*
+dev-python/kubernetes
+dev-python/aiohttp-retry
+=dev-python/mmh3-5.3*
+
+# Gentoo package
+~dev-python/opentelemetry-api-1.45.2
+# keep in sync with Gentoo
+~dev-python/opentelemetry-exporter-otlp-proto-common-1.45.2
+~dev-python/opentelemetry-exporter-otlp-proto-grpc-1.45.2
+~dev-python/opentelemetry-proto-1.45.2
+~dev-python/opentelemetry-sdk-1.45.2
+~dev-python/opentelemetry-semantic-conventions-1.45.2
+~dev-python/opentelemetry-exporter-otlp-common-0.66_beta2
+
+=dev-python/pybase64-1.5*
+=dev-python/pypika-0.51*
+=sci-ml/tokenizers-0.23*

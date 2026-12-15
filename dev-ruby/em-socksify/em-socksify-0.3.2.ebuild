@@ -1,10 +1,10 @@
 # Copyright 1999-2020 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 #eventmachine does not support ruby27 yet
-USE_RUBY="ruby25 ruby26"
+USE_RUBY="ruby32 ruby33"
 
 inherit ruby-fakegem
 

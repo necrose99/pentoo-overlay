@@ -1,7 +1,7 @@
-# Copyright 1999-2020 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 DESCRIPTION="Installer for pentoo, based on the ncurses Arch Linux installer"
 HOMEPAGE="https://github.com/pentoo/pentoo-installer"
@@ -14,14 +14,12 @@ if [[ "${PV}" == "99999999" ]] ; then
 	EGIT_REPO_URI="https://github.com/pentoo/${PN}.git"
 else
 	KEYWORDS="~amd64 ~x86"
-	GIT_COMMIT="ba8fb8751af2b742bcc2e5695a33723f835751b3"
-	SRC_URI="https://github.com/pentoo/pentoo-installer/archive/${GIT_COMMIT}.tar.gz -> ${P}.tar.gz"
+	GIT_COMMIT="894458465589dcf62b5cba7e0c945815d0aec51b"
+	SRC_URI="https://github.com/pentoo/pentoo-installer/archive/${GIT_COMMIT}.tar.gz -> ${PF}.tar.gz"
 	S="${WORKDIR}/${PN}-${GIT_COMMIT}"
 fi
 
-IUSE=""
-
-PDEPEND="
+RDEPEND="
 	app-crypt/pinentry[gtk,ncurses]
 	app-misc/jq
 	dev-util/dialog
@@ -42,6 +40,7 @@ PDEPEND="
 	sys-fs/reiserfsprogs
 	sys-fs/squashfs-tools
 	sys-fs/xfsprogs
+	sys-libs/timezone-data
 	x11-misc/wmctrl
 	net-misc/rsync
 	"

@@ -1,10 +1,10 @@
 #Copyright 1999-2017 Gentoo Foundation
 # Distributed under the terms of the GNU General Public License v2
-# $Header: $
 
-EAPI=6
+EAPI=8
 
-PYTHON_COMPAT=( python3_{7..9} )
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..14} )
 inherit git-r3 distutils-r1
 
 DESCRIPTION="Wordpress finger printing tool, retrieve information about the plugins and versions installed"
@@ -17,7 +17,7 @@ SLOT="0"
 KEYWORDS=""
 IUSE=""
 
-DEPEND="dev-python/beautifulsoup[${PYTHON_USEDEP}]
+DEPEND="dev-python/beautifulsoup4[${PYTHON_USEDEP}]
 		dev-python/aiohttp[${PYTHON_USEDEP}]
 		dev-python/termcolor[${PYTHON_USEDEP}]
 		dev-python/chardet[${PYTHON_USEDEP}]"

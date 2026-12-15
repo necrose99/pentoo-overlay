@@ -1,10 +1,13 @@
 sys-libs/binutils-libs multitarget
+sys-libs/glibc profile
+sys-libs/libblockdev lvm
 sys-libs/libcxx -unwind
 sys-libs/libcxxapi -unwind
 sys-libs/libunwind -static-libs
 sys-libs/ncurses threads tinfo unicode
 sys-libs/talloc python
-sys-libs/zlib minizip
+#static-libs needed by qemu static-user
+sys-libs/zlib minizip static-libs
 
 #required by samba4
 sys-libs/tdb python

@@ -1,39 +1,43 @@
-# Copyright 2019 Gentoo Authors
+# Copyright 2019-2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-#THIS FAILS WITH EAPI7
-EAPI=6
+EAPI=8
 
-CMAKE_MAKEFILE_GENERATOR=ninja
-inherit git-r3 cmake-utils
+inherit cmake
 
 DESCRIPTION="Records calls from a Trunked Radio System (P25 & SmartNet)"
 HOMEPAGE="https://github.com/robotastic/trunk-recorder"
-EGIT_REPO_URI="https://github.com/robotastic/trunk-recorder.git"
-SRC_URI=""
 
-LICENSE=""
+if [[ "${PV}" == *9999 ]]; then
+	EGIT_REPO_URI="https://github.com/robotastic/trunk-recorder.git"
+	EGIT_BRANCH="master"
+	inherit git-r3
+	RESTRICT="strip"
+else
+	SRC_URI="https://github.com/robotastic/trunk-recorder/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+	KEYWORDS="~amd64 ~x86"
+fi
+
+LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS=""
-IUSE=""
 
-DEPEND="net-wireless/gr-osmosdr:=
-	net-wireless/gnuradio:=
+DEPEND="
+	dev-libs/libfmt:=
+	dev-libs/spdlog:=
+	dev-libs/boost:=
+	net-misc/curl
+	net-wireless/gnuradio:=[uhd]
+	net-wireless/gr-osmosdr:=
 	net-wireless/uhd:=
-	net-wireless/op25:=
-	dev-libs/openssl:0=
-	dev-libs/boost"
+	!net-wireless/op25
+	sci-libs/volk:=
+	"
 RDEPEND="${DEPEND}"
-BDEPEND=""
-
-src_prepare() {
-	cmake-utils_src_prepare
-	#so this compiles against the bundled op25 then runs with the system op25.  I should probably fix that
-	#rm -r lib/op25_repeater
-}
 
 src_install() {
-	newbin "${BUILD_DIR}/recorder" "${PN}"
-	insinto /usr/share/"${PN}"
-	doins -r examples
+	cmake_src_install
+	# https://github.com/robotastic/trunk-recorder/issues/722
+	rm "${ED}/usr/include/${PN}/git.h" || die
+	cp git.h "${ED}/usr/include/${PN}/git.h" || die
+	cp "${BUILD_DIR}/libgit.so" "${ED}/usr/lib/trunk-recorder/libgit.so" || die
 }

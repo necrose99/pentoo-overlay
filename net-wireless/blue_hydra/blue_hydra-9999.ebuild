@@ -1,52 +1,49 @@
-# Copyright 1999-2020 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-USE_RUBY="ruby24 ruby25 ruby26"
-
-inherit ruby-ng
+USE_RUBY="ruby33"
+RSPEC_VERSION="3"
+inherit ruby-ng systemd
 
 DESCRIPTION="bluetooth discovery service built on top of bluez"
 HOMEPAGE="https://github.com/zerochaos-/blue_hydra"
-SRC_URI=""
 
 LICENSE="BSD-4"
 SLOT="0"
 
 if [[ ${PV} == "9999" ]] ; then
 	inherit git-r3
-	KEYWORDS=""
 	EGIT_REPO_URI="https://github.com/zerochaos-/blue_hydra.git"
 	EGIT_CHECKOUT_DIR="${WORKDIR}"/all
 else
 	KEYWORDS="~amd64 ~x86"
-	#strictly speaking this isn't a blue_hydra version number but a random simulation of a Pwnie Express software release number
-	#but close enough for pushing out stable releases
+	# strictly speaking this isn't a blue_hydra version number but a random
+	# simulation of a Pwnie Express software release number
+	# but close enough for pushing out stable releases
 	SRC_URI="https://github.com/zerochaos-/blue_hydra/archive/${PV}.tar.gz -> ${P}.tar.gz"
 fi
 
 IUSE="development ubertooth"
 
-DEPEND=""
 PDEPEND="dev-python/dbus-python
 		>=net-wireless/bluez-5.46[test-programs,deprecated(+)]
 		ubertooth? ( net-wireless/ubertooth )"
 
-test_deps="dev-ruby/rake dev-ruby/rspec:2"
+test_deps="dev-ruby/rake dev-ruby/rspec:3"
 ruby_add_bdepend "dev-ruby/bundler:2
 		test? ( ${test_deps} )"
 ruby_add_rdepend "dev-ruby/dm-migrations
 		dev-ruby/dm-sqlite-adapter
 		dev-ruby/dm-timestamps
 		dev-ruby/dm-validations
+		>=dev-ruby/data_objects-0.10.17-r1
 		dev-ruby/louis
 	development? ( dev-ruby/pry
 			${test_deps} )"
 
-#RUBY_S="${WORKDIR}/${P}"
-
-all_ruby_unpack () {
+all_ruby_unpack() {
 	if [[ ${PV} == "9999" ]]; then
 		git-r3_src_unpack
 	else
@@ -97,7 +94,14 @@ all_ruby_install() {
 		rm Gemfile.lock || die
 	fi
 
+	newinitd packaging/openrc/blue_hydra.initd blue_hydra
+	newconfd packaging/openrc/blue_hydra.confd blue_hydra
+	systemd_dounit packaging/systemd/blue_hydra.service
+
 	dodir /usr/$(get_libdir)/${PN}
+	#remove some things we don't want installed in libdir
+	rm -r packaging/* || die
+	rm Rakefile || die
 	cp -R * "${ED}"/usr/$(get_libdir)/${PN}
 	fowners -R root:0 /
 

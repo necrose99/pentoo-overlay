@@ -1,27 +1,29 @@
-# Copyright 1999-2020 Gentoo Authors
+# Copyright 1999-2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-PYTHON_COMPAT=( python3_{7..9} )
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..14} )
 inherit distutils-r1
 
-DESCRIPTION="Easy-to-use data handling for SQL data stores"
-HOMEPAGE="https://github.com/pudo/dataset"
-#SRC_URI="mirror://pypi/${PN::1}/${PN}/${P}.tar.gz"
-SRC_URI="https://github.com/cobrateam/python-htmlentities/archive/${PV}.tar.gz -> ${P}.tar.gz"
-
-LICENSE="MIT"
-SLOT="0"
-KEYWORDS="amd64 ~arm64 x86"
-
-RDEPEND=""
-DEPEND="${RDEPEND}
-	dev-python/setuptools[${PYTHON_USEDEP}]"
+DESCRIPTION="HTML Entities for Python"
+HOMEPAGE="https://github.com/cobrateam/python-htmlentities"
+SRC_URI="https://github.com/cobrateam/python-htmlentities/archive/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 S="${WORKDIR}/python-${P}"
 
-src_prepare(){
-	rm -r tests
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="amd64 ~arm64 x86"
+
+RDEPEND="
+	dev-python/six[${PYTHON_USEDEP}]
+"
+
+src_prepare() {
+	sed -i -e "s/find_packages(/find_packages(exclude=['tests']/" setup.py
 	eapply_user
 }
+
+distutils_enable_tests unittest

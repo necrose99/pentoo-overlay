@@ -8,10 +8,11 @@ dev-python/numpy-python2 lapack
 
 #needed by mossmann for interactive python in classes
 dev-python/ipython matplotlib
-dev-python/QtPy gui printsupport
+dev-python/qtpy printsupport
 
-#urh
-dev-python/PyQt5 testlib sql
+#urh: testlib sql?, QtPy: declatative
+dev-python/pyqt5 declarative testlib sql
+dev-python/pyqt6 testlib
 
 #remove python2 deps
 #dev-python/netaddr -cli
@@ -22,7 +23,14 @@ dev-python/django-constance database
 #required by mitmproxy
 app-arch/brotli python
 
+dev-python/pyside designer tools
 dev-python/pyside2 designer gui network widgets
 
 #required by httpx
 dev-python/rfc3986 idna
+
+#required by selenium for eagleeye
+dev-python/pillow jpeg2k webp
+
+#gnuradio
+dev-python/pyqtgraph qt5

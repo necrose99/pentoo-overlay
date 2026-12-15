@@ -1,7 +1,13 @@
-dev-python/snakeoil
-dev-python/pydecomp **
+#platformio
+dev-python/ajsonrpc
+dev-python/esp-pylib
+dev-python/marshmallow
+
+~dev-python/google-pasta-0.2.0
+dev-python/google-auth-oauthlib
+~dev-python/flit_core-3.8.0
 ~dev-python/lxml-3.6.0
-dev-python/s3transfer
+dev-python/pydecomp **
 dev-python/pynput
-dev-python/pylama
+dev-python/snakeoil
 dev-python/tree-sitter

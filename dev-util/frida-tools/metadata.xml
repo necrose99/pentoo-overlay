@@ -6,5 +6,6 @@
   </maintainer>
   <upstream>
     <remote-id type="github">frida/frida-tools</remote-id>
+    <remote-id type="pypi">frida-tools</remote-id>
   </upstream>
 </pkgmetadata>

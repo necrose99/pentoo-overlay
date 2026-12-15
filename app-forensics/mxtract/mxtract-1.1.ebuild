@@ -1,7 +1,7 @@
 # Copyright 1999-2019 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 MY_P="mXtract-${PV}"
 
 inherit toolchain-funcs
@@ -11,7 +11,6 @@ HOMEPAGE="https://github.com/rek7/mXtract"
 SRC_URI="https://github.com/rek7/mXtract/archive/${PV}.tar.gz -> ${MY_P}.tar.gz"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 LICENSE="MIT"
-RESTRICT="mirror"
 SLOT="0"
 IUSE=""
 RDEPEND=""

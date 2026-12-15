@@ -1,3 +1,4 @@
+[ -t 0 ] || return
 source /etc/profile
 autoload -U compinit promptinit
 compinit
@@ -25,7 +26,9 @@ HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 
-eval $(dircolors -b /etc/DIR_COLORS)
+if [ -f '/etc/DIR_COLORS' ] && [ -x "$(command -v dircolors)" ]; then
+  eval $(dircolors -b /etc/DIR_COLORS)
+fi
 
 alias mv='nocorrect mv'
 alias cp='nocorrect cp'
@@ -58,17 +61,6 @@ bindkey "\eOF" end-of-line
 #bindkey "\eOd" backward-word
 #bindkey "\eOc" forward-word 
 
-if [ "${USER}" != "root" ]; then
-  if [ -r ~/.ssh/gentoo_rsa ]; then
-    #eval `keychain --eval ~/.ssh/gentoo_rsa DD11F94A`
-    eval `keychain --eval ~/.ssh/gentoo_rsa`
-  elif [ -r ~/.ssh/id_rsa ]; then
-    eval `keychain --eval ~/.ssh/id_rsa`
-  fi
-  #eval `gpg-agent --daemon --enable-ssh-support`
-  GPG_TTY=$(tty)
-fi
-
 setopt prompt_subst
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' actionformats \
@@ -86,4 +78,82 @@ vcs_info_wrapper() {
     echo "%{$fg[grey]%}${vcs_info_msg_0_}%{$reset_color%}$del"
   fi
 }
-RPROMPT=$'$(vcs_info_wrapper)'
+RPROMPT=$'$(vcs_info_wrapper)%(?.. %? %F{red}%B⨯%b%F{reset})%(1j. %j %F{yellow}%B⚙%b%F{reset}.)'
+
+#vidpid helpers because I love it
+vidpid_to(){
+  v=${1%:*}; p=${1#*:}  # split vid:pid into 2 vars
+  if [ -z "${1:-}" ]; then
+    printf 'vid_pid_to requires vid:pid as param 1\n'
+    return 1
+  fi
+  # we want this to be split
+  # shellcheck disable=2046
+  find $(grep --color=never -l "PRODUCT=$(printf '%x/%x' "0x${v}" "0x${p}")" /sys/bus/usb/devices/[0-9]*:*/uevent | sed 's,uevent$,,') \
+    /dev/null -name dev -o -name dev_id |
+    sed 's,[^/]*$,uevent,'
+}
+vidpid_to_dev(){
+    vidpid_to "${1}" | xargs sed -n -e s,DEVNAME=,/dev/,p
+}
+vidpid_to_net(){
+    vidpid_to "${1}" | xargs sed -n -e s,INTERFACE=,,p
+}
+vidpid_to_all(){
+    vidpid_to "${1}" | xargs sed -n -e s,DEVNAME=,/dev/,p -e s,INTERFACE=,,p
+}
+
+if [ "${USER}" != "root" ]; then
+  card="unknown"
+  if [ ! -r ~/.ssh/id_ed25519_sk_green ] && [ ! -r ~/.ssh/id_ed25519_sk_rk_yk5cgreen ]; then
+    if lsusb -d 1050:0407 > /dev/null 2>&1; then
+      if [ -x "$(command -v ykinfo)" ] && [ "$(ykinfo -s -q)" = "20489729" ]; then
+        card="green"
+        if [ ! -d "${HOME}/.ssh" ]; then
+          mkdir -p "${HOME}/.ssh"
+        fi
+        cd "${HOME}/.ssh"
+        ssh-keygen -K
+        cd "${OLDPWD}"
+      fi
+    fi
+    if [ "${card}" != "green" ]; then
+      printf "This system is missing your yk5cgreen primary key file\n"
+    fi
+  fi
+  if [ ! -r ~/.ssh/id_ed25519_sk_red ] && [ ! -r ~/.ssh/id_ed25519_sk_rk_yk5cred ]; then
+    if lsusb -d 1050:0407 > /dev/null 2>&1; then
+      if [ "${card}" = "unknown" ] && [ -x "$(command -v ykinfo)" ] && [ "$(ykinfo -s -q)" = "20489728" ]; then
+        card="red"
+        if [ ! -d "${HOME}/.ssh" ]; then
+          mkdir -p "${HOME}/.ssh"
+        fi
+        cd "${HOME}/.ssh"
+        ssh-keygen -K
+        cd "${OLDPWD}"
+      fi
+    fi
+    if [  "${card}" != "red" ]; then
+      printf "This system is missing your yk5cred backup key file\n"
+    fi
+  fi
+  if [ ! -r ~/.ssh/gentoo_rsa ]; then
+    printf "This system is missing your old key gentoo_rsa\n"
+  fi
+  if [ -x "$(command -v keychain)" ]; then
+    if [ -z "$SSH_AUTH_SOCK" ]; then
+      eval $(keychain --eval --ignore-missing ~/.ssh/gentoo_rsa)
+    fi
+  fi
+  if [ -x /usr/libexec/zero-system/ssh-token-sync ]; then
+    /usr/libexec/zero-system/ssh-token-sync
+  fi
+
+  #gpg --card-edit
+  #fetch
+  #quit
+  #gpg --edit-key A5DD1427DD11F94A
+  #trust
+  #quit
+  GPG_TTY=$(tty)
+fi

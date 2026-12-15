@@ -1,9 +1,10 @@
 # Copyright 1999-2020 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-PYTHON_COMPAT=( python3_{6,7,8,9} )
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..14} )
 CMAKE_IN_SOURCE_BUILD=1
 
 inherit distutils-r1 cmake linux-info
@@ -47,9 +48,14 @@ src_prepare() {
 		-i "${S}/CMakeLists.txt" || die "sed failed!"
 
 	cmake_src_prepare
+	# Remove the -g and -pipe flag from CMakeLists.txt
+	# QA notice: https://wiki.gentoo.org/wiki/Project:Tinderbox/Common_Issues_Helper#QA0069
+	sed -i -e '/ADD_DEFINITIONS.*\-g/s/-g//' "${BUILD_DIR}/CMakeLists.txt" || die "sed failes!"
+	sed -i -e '/ADD_DEFINITIONS.*\-pipe/s/-pipe//' "${BUILD_DIR}/CMakeLists.txt" || die "sed failed!"
 }
 
 src_configure() {
+
 	local mycmakeargs=(
 		$(usex static-libs \
 			"-DFORENSIC1394_BUILD_STATIC=TRUE" \
@@ -66,6 +72,7 @@ src_configure() {
 }
 
 src_compile() {
+
 	if use python; then
 		pushd python >/dev/null || die
 		distutils-r1_src_compile

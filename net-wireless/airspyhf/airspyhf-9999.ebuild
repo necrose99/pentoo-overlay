@@ -1,0 +1,44 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit cmake git-r3 udev
+
+DESCRIPTION="User mode driver for Airspy HF+"
+HOMEPAGE="https://github.com/airspy/airspyhf"
+EGIT_REPO_URI="https://github.com/airspy/airspyhf.git"
+
+LICENSE="BSD"
+SLOT="0"
+IUSE="udev static-libs"
+
+RDEPEND="
+	dev-libs/libusb:1
+	udev? ( virtual/udev )
+"
+DEPEND="${RDEPEND}
+	virtual/pkgconfig"
+
+src_configure() {
+	local mycmakeargs=(
+		-DINSTALL_STATIC_LIBS=$(usex static-libs)
+	)
+	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	if use udev; then
+		udev_dorules tools/52-airspyhf.rules
+	fi
+}
+
+pkg_postinst() {
+	udev_reload
+}
+
+pkg_postrm() {
+	udev_reload
+}

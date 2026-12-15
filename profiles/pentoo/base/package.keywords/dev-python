@@ -1,6 +1,4 @@
-~dev-python/pyside2-5.15.1 amd64 x86
-~dev-python/shiboken2-5.15.1 amd64 x86
-
-#empire
-=dev-python/xlutils-2.0* amd64 x86
-=dev-python/errorhandler-2.0* amd64 x86
+dev-python/base58 amd64
+~dev-python/pyqtgraph-0.14.0 amd64
+=dev-python/questionary-2.1.1 amd64
+dev-python/sslcrypto amd64

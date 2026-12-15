@@ -1,24 +1,21 @@
-app-arch/libarchive -lz4 -zstd
+app-arch/libarchive -lz4
 app-arch/zstd -lz4
-sys-auth/polkit -pam
-sys-auth/pambase -caps
-sys-libs/libcap -pam
-net-analyzer/rrdtool -python -ruby
-
-x11-libs/cairo -opengl
-
-sys-apps/util-linux -udev
-
-dev-lang/python -sqlite -tk
-
-sys-libs/ncurses -gpm
-
-dev-util/pkgconfig internal-glib
-
-dev-util/cmake -qt5
-
+app-crypt/pinentry -gtk -qt6
+app-text/ghostscript-gpl -X -cups
+dev-lang/python -bluetooth -sqlite -tk
+dev-libs/libxml2 -python
+dev-python/pillow -webp
 media-libs/mesa -vaapi
-
-dev-lang/python -bluetooth
-
+net-analyzer/rrdtool -python -ruby
+net-dns/avahi -qt6
+net-fs/samba -cups
+net-misc/curl -http2 -http3 -quic
+net-wireless/bluez -cups
+sys-apps/util-linux -udev
+sys-auth/pambase -caps
+sys-auth/polkit -gtk -pam
+sys-libs/libcap -pam
+sys-libs/ncurses -gpm
+sys-libs/pam -elogind
+www-client/elinks -samba
 x11-libs/gtk+ -cups

@@ -1,14 +1,38 @@
-#required by ghidra
-virtual/jdk:11
-virtual/jre:11
-
 #gentoo is removing this but we aren't
-net-proxy/mitmproxy
-net-wireless/rfcat
-dev-python/xlutils
-
-#https://bugs.gentoo.org/735216
-app-forensics/openscap
+#net-wireless/rfcat
+#dev-python/xlutils
+dev-python/pyFFTW
 
 #gentoo masked metasploit deps for removal, transferring these back to pentoo
 dev-ruby/patch_finder
+
+#removing old stuff from gentoo but we want to keep it
+net-wireless/rtl_power_fftw
+net-wireless/libm2k
+dev-python/simplespectral
+dev-python/simplesoapy
+net-wireless/soapy_power
+net-wireless/nanovna-saver
+media-sound/deinvert
+net-wireless/jackit
+app-misc/siglo
+dev-python/gatt-python
+net-wireless/kismet-rest
+net-wireless/kismetdb
+
+dev-python/grpcio
+dev-python/grpcio-tools
+
+#Gentoo is correctly deprecating this but we use it so keep it a while longer
+dev-ruby/typhoeus
+
+# Being removed from gentoo on 2026-04-18
+dev-python/dunamai
+
+dev-python/python3-saml
+
+# No revdeps left.  Removal on 2026-10-16
+dev-python/overrides
+
+# https://github.com/chroma-core/chroma/issues/8083
+dev-python/orjson
